@@ -145,7 +145,7 @@ ob_start();
                             </span>
                         </td>
                         <td>
-                            <a href="#" class="ticket-action">
+                            <a href="index.php?action=afficherPageMiseAJour" class="ticket-action">
                                 <i class="bi bi-arrow-up-right"></i>
                             </a>
                         </td>
@@ -179,7 +179,7 @@ ob_start();
                         <td><span class="<?= $classePriorite ?>"><?= htmlspecialchars($ticket['priorite']) ?></span></td>
                         <td><span class="badge <?= $classeEtape ?>"><?= $texteEtape ?></span></td>
                         <td>
-                            <a href="index.php?action=afficherPagedetailTickets&id=<?= (int) $ticket['id_ticket'] ?>" class="ticket-action">
+                            <a href="index.php?action=afficherPageMiseAJour&id=<?= (int) $ticket['id_ticket'] ?>" class="ticket-action">
                                 <i class="bi bi-arrow-up-right"></i>
                             </a>
                         </td>
