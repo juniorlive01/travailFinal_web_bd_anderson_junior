@@ -1,6 +1,8 @@
 
 <?php
-
+ /**@var array mesTickets */;
+assert(isset($mesTickets));
+assert(is_array($mesTickets));
 $titreOnglet = 'Mes tickets';
 $afficherMenu = true;
 
@@ -123,7 +125,7 @@ ob_start();
                         <th>Date de création</th>
                         <th>Priorité</th>
                         <th>Statut</th>
-                        <th>Action</th>
+                        <th>Éditer</th>
                     </tr>
                 </thead>
 
@@ -149,65 +151,40 @@ ob_start();
                         </td>
                     </tr>
 
-                    <tr>
-                        <td class="fw-semibold">#TK-002</td>
-                        <td>Installation d'un logiciel</td>
-                        <td>Logiciel</td>
-                        <td>21 nov. 2026</td>
-                        <td>
-                            <span class="priority-normal">Normale</span>
-                        </td>
-                        <td>
-                            <span class="badge bg-success-subtle text-success-emphasis">
-                                Fermé
-                            </span>
-                        </td>
-                        <td>
-                            <a href="#" class="ticket-action">
-                                <i class="bi bi-arrow-up-right"></i>
-                            </a>
-                        </td>
-                    </tr>
+                    <?php foreach ($mesTickets as $ticket): ?>
+                        <?php
+                        //boucle pour appliquer le style dependament du sstatut du ticket
+                        $styleEtape = [
+                            'ouvert'  => ['bg-primary-subtle text-primary-emphasis', 'Ouvert'],
+                            'encours' => ['bg-warning-subtle text-warning-emphasis', 'En cours'],
+                            'ferme'   => ['bg-success-subtle text-success-emphasis', 'Fermé'],
+                        ];
+                        [$classeEtape, $texteEtape] = $styleEtape[$ticket['etape']];
 
+                        //boucle pour appliquer le style dependament de la priorite du ticket choisie
+                        $stylePriorite = [
+                        'Urgente' => 'priority-urgent',
+                        'Élevée'  => 'priority-high',
+                        'Normale' => 'priority-normal',
+                        'Faible'  => 'priority-low',
+                        ];
+                        $classePriorite = $stylePriorite[$ticket['priorite']] ?? 'priority-normal';
+                        ?>
+                        
                     <tr>
-                        <td class="fw-semibold">#TK-003</td>
-                        <td>Imprimante non fonctionnelle</td>
-                        <td>Matériel</td>
-                        <td>20 nov. 2026</td>
+                        <td class="fw-semibold">#<?php echo $ticket['id_ticket']; ?></td>
+                        <td><?php echo htmlspecialchars($ticket['title']) ?></td>
+                        <td><?php echo htmlspecialchars($ticket['category_name']) ?></td>
+                        <td><?php echo date('d/m/Y', strtotime($ticket['creation_date'])) ?></td>
+                        <td><span class="<?= $classePriorite ?>"><?= htmlspecialchars($ticket['priorite']) ?></span></td>
+                        <td><span class="badge <?= $classeEtape ?>"><?= $texteEtape ?></span></td>
                         <td>
-                            <span class="priority-urgent">Urgente</span>
-                        </td>
-                        <td>
-                            <span class="badge bg-primary-subtle text-primary-emphasis">
-                                Ouvert
-                            </span>
-                        </td>
-                        <td>
-                            <a href="#" class="ticket-action">
+                            <a href="index.php?action=afficherPagedetailTickets&id=<?= (int) $ticket['id_ticket'] ?>" class="ticket-action">
                                 <i class="bi bi-arrow-up-right"></i>
                             </a>
                         </td>
                     </tr>
-
-                    <tr>
-                        <td class="fw-semibold">#TK-004</td>
-                        <td>Problème de mot de passe</td>
-                        <td>Compte</td>
-                        <td>18 nov. 2026</td>
-                        <td>
-                            <span class="priority-low">Faible</span>
-                        </td>
-                        <td>
-                            <span class="badge bg-success-subtle text-success-emphasis">
-                                Fermé
-                            </span>
-                        </td>
-                        <td>
-                            <a href="#" class="ticket-action">
-                                <i class="bi bi-arrow-up-right"></i>
-                            </a>
-                        </td>
-                    </tr>
+                    <?php endforeach; ?>
 
                 </tbody>
 

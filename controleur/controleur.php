@@ -13,6 +13,7 @@ function afficherPageInscription()
 }
 
 function afficherPageAccueilEmploye(){
+    $mesTickets = ModeleTicket::obtenirTicketsUtilisateur(4)->fetchAll();
     require 'vue/accueilEmploye.php';
 }
 
@@ -25,6 +26,7 @@ function afficherPageNouveauTicket()
 
 function afficherPageMesTickets()
 {
+    $mesTickets = ModeleTicket::obtenirTicketsUtilisateur(4)->fetchAll();
     require 'vue/mesTickets.php';
 }
 

@@ -111,8 +111,8 @@ CREATE TABLE city (
 
 CREATE TABLE address (
     id_address     INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    street_name    VARCHAR(100) NOT NULL,
-    street_number  VARCHAR(10)  NOT NULL,
+    street_name    VARCHAR(100) NULL,
+    street_number  VARCHAR(10)  NULL,
     id_city        INT UNSIGNED NOT NULL,
     CONSTRAINT pk_address PRIMARY KEY (id_address),
     CONSTRAINT uq_address UNIQUE (id_city, street_name, street_number),
@@ -159,12 +159,12 @@ CREATE TABLE app_user (
     id_user        INT UNSIGNED NOT NULL AUTO_INCREMENT,
     last_name      VARCHAR(50)  NOT NULL,
     first_name     VARCHAR(50)  NOT NULL,
-    phone          VARCHAR(20)  NOT NULL,
+    phone          VARCHAR(20)  NULL,
     email          VARCHAR(255) NOT NULL,
     created_at     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     password_hash  VARCHAR(255) NOT NULL,
     is_active      BOOLEAN      NOT NULL DEFAULT 1,
-    id_site        INT UNSIGNED NOT NULL,
+    id_site        INT UNSIGNED NULL,
     CONSTRAINT pk_app_user PRIMARY KEY (id_user),
     CONSTRAINT uq_app_user_email UNIQUE (email),
     CONSTRAINT fk_app_user_site FOREIGN KEY (id_site)
@@ -180,7 +180,7 @@ CREATE TABLE end_user (
 
 CREATE TABLE technician (
     id_user     INT UNSIGNED NOT NULL,
-    hire_date   DATE         NOT NULL,
+    hire_date   DATE         NULL,
     CONSTRAINT pk_technician PRIMARY KEY (id_user),
     CONSTRAINT fk_technician_user FOREIGN KEY (id_user)
         REFERENCES app_user (id_user)
@@ -189,7 +189,7 @@ CREATE TABLE technician (
 CREATE TABLE app_user_role (
     id_user           INT UNSIGNED NOT NULL,
     id_role           INT UNSIGNED NOT NULL,
-    attribution_date  DATE         NOT NULL,
+    attribution_date  DATE         NULL,
     CONSTRAINT pk_app_user_role PRIMARY KEY (id_user, id_role),
     CONSTRAINT fk_app_user_role_user FOREIGN KEY (id_user)
         REFERENCES app_user (id_user),
@@ -339,7 +339,7 @@ CREATE TABLE attachment (
 
 CREATE TABLE completed_task (
     id_completed_task   INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    description         VARCHAR(255) NOT NULL,
+    description         VARCHAR(255) NULL,
     start_datetime      DATETIME     NOT NULL,
     end_datetime        DATETIME     NOT NULL,
     id_technician_rate  INT UNSIGNED NOT NULL,
@@ -354,10 +354,10 @@ CREATE TABLE completed_task (
 
 CREATE TABLE action (
     id_action       INT UNSIGNED  NOT NULL AUTO_INCREMENT,
-    description     VARCHAR(500)  NOT NULL,
+    description     VARCHAR(500)  NULL,
     quantity        DECIMAL(10,2) NOT NULL DEFAULT 1,
     unit_cost       DECIMAL(10,2) NOT NULL DEFAULT 0,
-    execution_date  DATETIME      NOT NULL,
+    execution_date  DATETIME      NULL,
     id_ticket       INT UNSIGNED  NOT NULL,
     id_user         INT UNSIGNED  NOT NULL,
     CONSTRAINT pk_action PRIMARY KEY (id_action),

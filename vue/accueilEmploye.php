@@ -1,6 +1,8 @@
 
 <?php
-
+ /**@var array mesTickets */;
+assert(isset($mesTickets));
+assert(is_array($mesTickets));
 $titreOnglet = 'Tableau de bord';
 $afficherMenu = true;
 
@@ -97,33 +99,38 @@ ob_start();
                     <tr>
                         <th>Référence</th>
                         <th>Sujet</th>
+                        <th>Catégorie</th>
                         <th>Date</th>
+                        <th>Priorité</th>
                         <th>Statut</th>
+                        <th>Details</th>
+                        
                     </tr>
                 </thead>
 
                 <tbody>
 
+                    <?php foreach ($mesTickets as $ticket): ?>
+                        <?php
+                        $styleEtape = [
+                            'ouvert'  => ['bg-primary-subtle text-primary-emphasis', 'Ouvert'],
+                            'encours' => ['bg-warning-subtle text-warning-emphasis', 'En cours'],
+                            'ferme'   => ['bg-success-subtle text-success-emphasis', 'Fermé'],
+                        ];
+                        [$classeEtape, $texteEtape] = $styleEtape[$ticket['etape']];
+                        ?>
                     <tr>
-                        <td>#TK-001</td>
-                        <td>Problème de connexion</td>
-                        <td>22 novembre 2026</td>
-                        <td><span class="badge bg-warning-subtle text-warning-emphasis">En cours</span></td>
+                        <td class="fw-semibold">#<?php echo $ticket['id_ticket']; ?></td>
+                        <td><?php echo htmlspecialchars($ticket['title']) ?></td>
+                        <td><?php echo htmlspecialchars($ticket['category_name']) ?></td>
+                        <td><?php echo date('d/m/Y', strtotime($ticket['creation_date'])) ?></td>
+                        <td><?php echo htmlspecialchars($ticket['priorite']) ?></td>
+                        <td><span class="badge <?= $classeEtape ?>"><?= $texteEtape ?></span></td>
+                        <td>
+                            <a href="index.php?action=afficherPagedetailTickets&id=<?php echo (int) $ticket['id_ticket'] ?>"class="bi bi-eye"></a>
+                        </td>
                     </tr>
-
-                    <tr>
-                        <td>#TK-002</td>
-                        <td>Installation d'un logiciel</td>
-                        <td>21 novembre 2026</td>
-                        <td><span class="badge bg-success-subtle text-success-emphasis">Fermé</span></td>
-                    </tr>
-
-                    <tr>
-                        <td>#TK-003</td>
-                        <td>Imprimante non fonctionnelle</td>
-                        <td>20 novembre 2026</td>
-                        <td><span class="badge bg-primary-subtle text-primary-emphasis">Ouvert</span></td>
-                    </tr>
+                    <?php endforeach; ?>
 
                 </tbody>
 
