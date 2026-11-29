@@ -62,31 +62,36 @@ class ModeleTicket
         return $req;
     }
 
-    public static function obtenirTousLesTickets(
-        string|null $etape = null,
-        int|null $idPriorite = null,
-        int|null $idCategorie = null
-    ) {
+    public static function obtenirTousLesTickets(string|null $etape = null, 
+    int|null $idPriorite = null, 
+    int|null $idCategorie = null, 
+    string $recherche = '') {
         $connexion = BD::ObtenirConnexion();
 
         $req = $connexion->prepare(
-            "SELECT t.id_ticket, t.title, t.creation_date,
-                    u.first_name, u.last_name,
-                    c.category_name, p.level_name AS priorite,
-                    s.status_name AS statut_detail,
-                    " . self::ETAPE_SQL . " AS etape
-             FROM ticket t
-             JOIN app_user u      ON u.id_user = t.id_user
-             JOIN ticket_status s ON s.id_ticket_status = t.id_ticket_status
-             JOIN priority p      ON p.id_priority = t.id_priority
-             JOIN problem pb      ON pb.id_problem = t.id_problem
-             JOIN problem_type pt ON pt.id_problem_type = pb.id_problem_type
-             JOIN category c      ON c.id_category = pt.id_category
-             WHERE (:etapeVide IS NULL OR " . self::ETAPE_SQL . " = :etape)
-               AND (:prioriteVide IS NULL OR t.id_priority = :priorite)
-               AND (:categorieVide IS NULL OR c.id_category = :categorie)
-             ORDER BY t.creation_date DESC, t.id_ticket DESC"
-        );
+    "SELECT t.id_ticket, t.title, t.creation_date,
+            u.first_name, u.last_name,
+            c.category_name, p.level_name AS priorite,
+            s.status_name AS statut_detail,
+            " . self::ETAPE_SQL . " AS etape
+     FROM ticket t
+     JOIN app_user u      ON u.id_user = t.id_user
+     JOIN ticket_status s ON s.id_ticket_status = t.id_ticket_status
+     JOIN priority p      ON p.id_priority = t.id_priority
+     JOIN problem pb      ON pb.id_problem = t.id_problem
+     JOIN problem_type pt ON pt.id_problem_type = pb.id_problem_type
+     JOIN category c      ON c.id_category = pt.id_category
+     WHERE (:etapeVide IS NULL OR " . self::ETAPE_SQL . " = :etape)
+       AND (:prioriteVide IS NULL OR t.id_priority = :priorite)
+       AND (:categorieVide IS NULL OR c.id_category = :categorie)
+       AND (
+            u.first_name LIKE :recherchePrenom
+            OR u.last_name LIKE :rechercheNom
+            OR t.title LIKE :rechercheTitre
+            OR c.category_name LIKE :rechercheCategorie
+)
+     ORDER BY t.creation_date DESC, t.id_ticket DESC"
+);
 
         $req->bindParam(':etapeVide', $etape);
         $req->bindParam(':etape', $etape);
@@ -94,6 +99,17 @@ class ModeleTicket
         $req->bindParam(':priorite', $idPriorite, PDO::PARAM_INT);
         $req->bindParam(':categorieVide', $idCategorie, PDO::PARAM_INT);
         $req->bindParam(':categorie', $idCategorie, PDO::PARAM_INT);
+
+
+
+        $rechercheSql = '%' . $recherche . '%';
+
+$req->bindValue(':recherchePrenom', $rechercheSql);
+$req->bindValue(':rechercheNom', $rechercheSql);
+$req->bindValue(':rechercheTitre', $rechercheSql);
+$req->bindValue(':rechercheCategorie', $rechercheSql);
+
+
 
         $req->execute();
 

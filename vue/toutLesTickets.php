@@ -5,9 +5,31 @@ assert(isset($tickets), 'La variable $tickets doit être définie.');
 assert(is_array($tickets), 'La variable $tickets doit être un tableau.');
 // fais en sort que l'editeur comprenne la variable tickets dans la vue, même si elle est créée dans le contrôleur.
 
+/** @var array $ticketsStatistiques */
+assert(isset($ticketsStatistiques), 'La variable $ticketsStatistiques doit être définie.');
+assert(is_array($ticketsStatistiques), 'La variable $ticketsStatistiques doit être un tableau.');
+
 $titreOnglet = 'Tous les tickets';
 $afficherMenu = true;
 $espaceTechnicien = true;
+
+$totalTickets = count($ticketsStatistiques);
+
+$ticketsOuverts = 0;
+$ticketsEnCours = 0;
+$ticketsFermes = 0;
+
+foreach($ticketsStatistiques as $ticket){
+    if($ticket['etape'] == 'ouvert'){
+        $ticketsOuverts++;
+    }
+    elseif($ticket['etape'] == 'encours'){
+        $ticketsEnCours++;
+    }
+    if($ticket['etape'] == 'ferme'){
+        $ticketsFermes++;
+    }
+}
 
 ob_start();
 ?>
@@ -25,7 +47,7 @@ ob_start();
         </div>
 
         <span class="badge text-bg-primary px-3 py-2">
-            25 tickets au total
+             <?= $totalTickets ?> tickets au total
         </span>
     </div>
 
@@ -34,21 +56,21 @@ ob_start();
         <div class="col-md-4">
             <div class="ticket-summary-card">
                 <span>Tickets ouverts</span>
-                <h3>12</h3>
+                <h3><?= $ticketsOuverts ?></h3>
             </div>
         </div>
 
         <div class="col-md-4">
             <div class="ticket-summary-card">
                 <span>Tickets en cours</span>
-                <h3>08</h3>
+                <h3><?= $ticketsEnCours ?></h3>
             </div>
         </div>
 
         <div class="col-md-4">
             <div class="ticket-summary-card">
                 <span>Tickets fermés</span>
-                <h3>05</h3>
+                <h3><?= $ticketsFermes ?></h3>
             </div>
         </div>
 
@@ -63,43 +85,75 @@ ob_start();
                 Recherchez et filtrez les tickets selon vos besoins.
             </p>
         </div>
+<!-- 
+formulaire pour envoyer les donnees a filtrer en GET -->
+        <!-- formulaire pour envoyer les donnees a filtrer en GET -->
+        <form method="GET" action="index.php">
 
+            <input type="hidden" name="action" value="afficherPageTousLesTickets">
 
-        <div class="d-flex flex-wrap gap-2 mb-4">
+            <div class="d-flex flex-wrap gap-2 mb-4">
 
-            <div class="input-group ticket-search flex-grow-1">
-                <span class="input-group-text bg-white">
-                    <i class="bi bi-search text-secondary"></i>
-                </span>
-                <input type="search" class="form-control" id="rechercheTicket"
-                       placeholder="Rechercher un ticket...">
+                <!-- recherche -->
+                <div class="input-group ticket-search flex-grow-1">
+                    <span class="input-group-text bg-white">
+                        <i class="bi bi-search text-secondary"></i>
+                    </span>
+
+                    <input type="search"
+                        class="form-control"
+                        id="rechercheTicket"
+                        name="recherche"
+                        placeholder="Rechercher un ticket..."
+                        value="<?= htmlspecialchars($_GET['recherche'] ?? '') ?>">
+                </div>
+
+                <!-- filtre statut -->
+                <select class="form-select ticket-filter"
+                        name="etape"
+                        id="filtreStatut"
+                        onchange="this.form.submit()">
+
+                    <option value="" <?= empty($_GET['etape']) ? 'selected' : '' ?>>
+                        Tous les statuts
+                    </option>
+
+                    <option value="ouvert" <?= (($_GET['etape'] ?? '') == 'ouvert') ? 'selected' : '' ?>>
+                        Ouvert
+                    </option>
+
+                    <option value="encours" <?= (($_GET['etape'] ?? '') == 'encours') ? 'selected' : '' ?>>
+                        En cours
+                    </option>
+
+                    <option value="ferme" <?= (($_GET['etape'] ?? '') == 'ferme') ? 'selected' : '' ?>>
+                        Fermé
+                    </option>
+
+                </select>
+
+                <!-- filtre categorie -->
+                <select class="form-select ticket-filter">
+                    <option value="">Toutes les catégories</option>
+                    <option>Matériel</option>
+                    <option>Logiciel</option>
+                    <option>Réseau</option>
+                    <option>Compte</option>
+                    <option>Autre</option>
+                </select>
+
+                <!-- filtre priorite -->
+                <select class="form-select ticket-filter">
+                    <option value="">Toutes les priorités</option>
+                    <option>Urgente</option>
+                    <option>Élevée</option>
+                    <option>Normale</option>
+                    <option>Faible</option>
+                </select>
+
             </div>
 
-            <select class="form-select ticket-filter" id="filtreStatut">
-                <option value="">Tous les statuts</option>
-                <option>Ouvert</option>
-                <option>En cours</option>
-                <option>Fermé</option>
-            </select>
-
-            <select class="form-select ticket-filter">
-                <option value="">Toutes les priorités</option>
-                <option>Urgente</option>
-                <option>Élevée</option>
-                <option>Normale</option>
-                <option>Faible</option>
-            </select>
-
-            <select class="form-select ticket-filter">
-                <option value="">Toutes les catégories</option>
-                <option>Matériel</option>
-                <option>Logiciel</option>
-                <option>Réseau</option>
-                <option>Compte</option>
-                <option>Autre</option>
-            </select>
-
-        </div>
+        </form>
 
 
         <div class="table-responsive">
@@ -120,7 +174,7 @@ ob_start();
 
                 <tbody>
 
-                    <tr>
+                    <!-- <tr>
                         <td class="fw-semibold">#TK-024</td>
                         <td>Anderson</td>
                         <td>Problème Wi-Fi</td>
@@ -133,7 +187,13 @@ ob_start();
                                 <i class="bi bi-eye"></i>
                             </a>
                         </td>
-                    </tr>
+                    </tr> -->
+
+
+
+
+                    <!-- affichage des tickets -->
+                     <!-- on assigne les class au differents statuts et priorités pour l'affichage -->
 
                      <?php foreach ($tickets as $ticket): ?>
                         <?php
@@ -153,17 +213,45 @@ ob_start();
                         $classePriorite = $stylePriorite[$ticket['priorite']] ?? 'priority-normal';
                         ?>
 
-
+                        <!-- pour chaque ticket on cree un tr avec ses informations -->
+    <!-- htmlspecialchar() pour proteger les champs et données contre les injections XSS et sql -->
                   <tr>
-        <td class="fw-semibold">#<?= (int) $ticket['id_ticket'] ?></td>
-        <td><?= htmlspecialchars($ticket['first_name'] . ' ' . $ticket['last_name']) ?></td>
-        <td><?= htmlspecialchars($ticket['title']) ?></td>
-        <td><?= htmlspecialchars($ticket['category_name']) ?></td>
-        <td><?= htmlspecialchars($ticket['priorite']) ?></td>
-        <td> ...le badge, à l'étape 4... </td>
-        <td><?= date('d/m/Y', strtotime($ticket['creation_date'])) ?></td>
-        <td> ...le bouton « Voir », à l'étape 5... </td>
-    </tr>
+    <td class="fw-semibold">#<?= (int) $ticket['id_ticket'] //(int) pour convertir la valeur de l'Id ticket en entier?></td>
+
+    <td>
+        <?= htmlspecialchars($ticket['first_name'] . ' ' . $ticket['last_name']) ?>
+    </td>
+    <td>
+       <?= htmlspecialchars($ticket['title']) ?>
+    </td>
+    <td>
+        <?= htmlspecialchars($ticket['category_name']) ?>
+    </td>
+    <td>
+         <span class="<?= $classePriorite ?>">
+            <?= htmlspecialchars($ticket['priorite']) ?>
+        </span>
+    </td>
+
+    <!-- statut (table apart)-->
+    <td>
+       <span class="badge <?= $classeEtape ?>">
+            <?= htmlspecialchars($texteEtape) ?>
+        </span>
+    </td>
+
+    <!-- button voir -->
+    <td><?= date('d/m/Y', strtotime($ticket['creation_date'])) ?></td>
+    <!-- strotime pour transformer date en valeur pour php -->
+
+    <td>
+        <!-- transmet l'id du ticket clické au lien -->
+        <a href="index.php?action=afficherPageDetailTicketTechnicien&id=<?= (int) $ticket['id_ticket'] ?>"
+class="ticket-action">
+            <i class="bi bi-eye"></i>
+        </a>
+    </td>
+</tr>
 <?php endforeach; ?>
 
 
