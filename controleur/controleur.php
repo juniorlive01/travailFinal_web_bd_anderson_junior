@@ -40,10 +40,16 @@ function afficherPageAccueilTechnicien()
 
 function afficherPageTousLesTickets()
 {
-    $tickets = modeleTicket::obtenirTousLesTickets()->fetchAll();
+    $etape = $_GET['etape'] ?? null;
+    $recherche = $_GET['recherche'] ?? '';
+
+    // Tickets pour filtrer pour le tableau et autres choses
+    $tickets = modeleTicket::obtenirTousLesTickets($etape, null, null, $recherche)->fetchAll();
+
+    //  tickets pour afficher sur les statistiques
+    $ticketsStatistiques = modeleTicket::obtenirTousLesTickets()->fetchAll();
+
     require 'vue/toutLesTickets.php';
-
-
 }
 
 function afficherPageDetailTicketTechnicien()
