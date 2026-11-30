@@ -57,8 +57,12 @@ try{
         case 'afficherPageDetailTicketTechnicien':
             afficherPageDetailTicketTechnicien();
             break;
-
-
+        case 'afficherPageMiseAJour' :
+            afficherPageMiseAJour();
+            break;
+        case 'mettreAJourTicket':
+            mettreAJourTicket();
+            break;
 
         default:
             throw new Exception('404 : Action non supportée');

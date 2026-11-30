@@ -1,6 +1,7 @@
 
 <?php
  require_once 'modele/modeleTicket.php';
+ const ID_UTILISATEUR_TEST = 3;
 
 function afficherPageConnexion()
 {
@@ -13,7 +14,7 @@ function afficherPageInscription()
 }
 
 function afficherPageAccueilEmploye(){
-    $mesTickets = ModeleTicket::obtenirTicketsUtilisateur(4)->fetchAll();
+    $mesTickets = ModeleTicket::obtenirTicketsUtilisateur(ID_UTILISATEUR_TEST)->fetchAll();
     require 'vue/accueilEmploye.php';
 }
 
@@ -26,7 +27,7 @@ function afficherPageNouveauTicket()
 
 function afficherPageMesTickets()
 {
-    $mesTickets = ModeleTicket::obtenirTicketsUtilisateur(4)->fetchAll();
+    $mesTickets = ModeleTicket::obtenirTicketsUtilisateur(ID_UTILISATEUR_TEST)->fetchAll();
     require 'vue/mesTickets.php';
 }
 
@@ -72,6 +73,20 @@ function afficherPageTousLesTickets()
      
 
     require 'vue/toutLesTickets.php';
+}
+
+function afficherPageMiseAJour(){
+    $idTicket = (int) ($_GET['id'] ?? 0);
+    $idUtilisateur = ID_UTILISATEUR_TEST;   // TEMPORAIRE : plus tard, la session
+
+    $ticket = ModeleTicket::obtenirTicketUtilisateur($idTicket, $idUtilisateur)->fetch();
+
+    if (!$ticket) {
+        throw new Exception('404 : Ticket introuvable');
+        exit;
+    }
+
+    require 'vue/MettreAjourTicket.php';
 }
 
 function afficherPageDetailTicketTechnicien()
@@ -128,6 +143,24 @@ function validationInscription(){
 // Plus tard, nous enregistrerons les données en base de données
 require 'vue/inscription.php';
 
+}
+function mettreAJourTicket()
+{
+    $idTicket    = (int) ($_POST['idTicket'] ?? 0);
+    $titre       = trim($_POST['sujet'] ?? '');
+    $description = trim($_POST['description'] ?? '');
+    //$idCategorie = (int) ($_POST['categorie'] ?? 0);
+    //$idPriorite  = (int) ($_POST['priorite'] ?? 0);
+
+    $reussi = ModeleTicket::mettreAJourTicket(
+        $idTicket, ID_UTILISATEUR_TEST, $titre, $description);
+
+    if (!$reussi) {
+        throw new Exception('Modification impossible : ticket introuvable ou fermé.');
+    }
+
+    header('Location: index.php?action=afficherPageMesTickets');
+    exit;
 }
 
 
