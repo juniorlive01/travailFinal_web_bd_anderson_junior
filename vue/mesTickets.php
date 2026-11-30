@@ -3,6 +3,12 @@
  /**@var array mesTickets */;
 assert(isset($mesTickets));
 assert(is_array($mesTickets));
+assert(isset($totalTickets));
+assert(is_int($totalTickets));
+assert(isset($totalEnCours));
+assert(is_int($totalEnCours));
+assert(isset($totalFermes));
+assert(is_int($totalFermes));
 $titreOnglet = 'Mes tickets';
 $afficherMenu = true;
 
@@ -39,21 +45,21 @@ ob_start();
         <div class="col-md-4">
             <div class="ticket-summary-card">
                 <span>Total des tickets</span>
-                <h3>23</h3>
+                <h3><?php echo htmlspecialchars($totalTickets) ?></h3>
             </div>
         </div>
 
         <div class="col-md-4">
             <div class="ticket-summary-card">
                 <span>En attente ou en cours</span>
-                <h3 class="text-warning">08</h3>
+                <h3 class="text-warning"><?php echo htmlspecialchars($totalEnCours) ?></h3>
             </div>
         </div>
 
         <div class="col-md-4">
             <div class="ticket-summary-card">
                 <span>Tickets fermés</span>
-                <h3 class="text-success">15</h3>
+                <h3 class="text-success"><?php echo htmlspecialchars($totalFermes) ?></h3>
             </div>
         </div>
 
@@ -130,27 +136,6 @@ ob_start();
                 </thead>
 
                 <tbody>
-
-                    <tr>
-                        <td class="fw-semibold">#TK-001</td>
-                        <td>Problème de connexion</td>
-                        <td>Réseau</td>
-                        <td>22 nov. 2026</td>
-                        <td>
-                            <span class="priority-high">Élevée</span>
-                        </td>
-                        <td>
-                            <span class="badge bg-warning-subtle text-warning-emphasis">
-                                En cours
-                            </span>
-                        </td>
-                        <td>
-                            <a href="index.php?action=afficherPageMiseAJour" class="ticket-action">
-                                <i class="bi bi-arrow-up-right"></i>
-                            </a>
-                        </td>
-                    </tr>
-
                     <?php foreach ($mesTickets as $ticket): ?>
                         <?php
                         //boucle pour appliquer le style dependament du sstatut du ticket

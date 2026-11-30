@@ -1,6 +1,13 @@
 <?php
 session_start();
 
+//le navigateur ne conserve pas les pages, il demande au serveur avant chaque 
+//reutilisation de page,pour eviter que un autre utilisateur fasse un retour en arriere 
+//pour acceder a la page d'un utilisateur qui vient de se deconnecter.
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: 0');
+
 require 'controleur/controleur.php';
 
 try{
@@ -25,7 +32,7 @@ try{
             break;
 
         case 'connecter':
-            validationConnexion();
+            Connecter();
             break;
 
         case 'afficherPageAccueilEmploye':
@@ -62,6 +69,9 @@ try{
             break;
         case 'mettreAJourTicket':
             mettreAJourTicket();
+            break;
+        case 'deconnecter':
+            deconnecter();
             break;
 
         default:

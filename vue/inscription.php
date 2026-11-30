@@ -51,9 +51,9 @@ ob_start();
                         value="<?= htmlspecialchars($prenom ?? '', ENT_QUOTES, 'UTF-8') ?>"
                         required minlength="2" maxlength="50">
 
-<div class="invalid-feedback">
-    <?= $erreurs['prenom'] ?? 'Veuillez saisir un prénom valide.' ?>
-</div>
+            <div class="invalid-feedback">
+                <?= $erreurs['prenom'] ?? 'Veuillez saisir un prénom valide.' ?>
+            </div>
             </div>
 
             <div class="mb-3">
@@ -63,9 +63,9 @@ ob_start();
                     value="<?= htmlspecialchars($nom ?? '', ENT_QUOTES, 'UTF-8') ?>"
                     required minlength="2" maxlength="50">
 
-<div class="invalid-feedback">
-    <?= $erreurs['nom'] ?? 'Veuillez saisir un nom valide.' ?>
-</div>
+            <div class="invalid-feedback">
+                <?= $erreurs['nom'] ?? 'Veuillez saisir un nom valide.' ?>
+            </div>
             </div>
 
             <div class="mb-3">
@@ -78,10 +78,10 @@ ob_start();
                     value="<?= htmlspecialchars($courriel ?? '', ENT_QUOTES, 'UTF-8') ?>"
                     required maxlength="100">
 
-<div class="invalid-feedback">
-    <?= $erreurs['courriel'] ?? 'Veuillez saisir un courriel valide.' ?>
-</div>
+            <div class="invalid-feedback">
+                <?= $erreurs['courriel'] ?? 'Veuillez saisir un courriel valide.' ?>
             </div>
+                        </div>
 
 
 
@@ -107,9 +107,9 @@ ob_start();
                     required minlength="8" maxlength="64"
                     pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*\W).{8,}">
 
-<div class="invalid-feedback">
-    <?= $erreurs['motDePasse'] ?? 'Le mot de passe ne respecte pas les critères requis.' ?>
-</div>
+            <div class="invalid-feedback">
+                <?= $erreurs['motDePasse'] ?? 'Le mot de passe ne respecte pas les critères requis.' ?>
+            </div>
 
                 <div class="form-text">
                     8 caractères minimum, une majuscule, une minuscule,
@@ -128,9 +128,9 @@ ob_start();
                 class="form-control <?= isset($erreurs['confirmationMotDePasse']) ? 'is-invalid' : '' ?>"
                 required minlength="8" maxlength="64">
 
-<div class="invalid-feedback">
-    <?= $erreurs['confirmationMotDePasse'] ?? 'Les mots de passe doivent être identiques.' ?>
-</div>
+            <div class="invalid-feedback">
+                <?= $erreurs['confirmationMotDePasse'] ?? 'Les mots de passe doivent être identiques.' ?>
+            </div>
             </div>
 
             <button type="submit" class="btn btn-primary w-100 py-2" id="btn-creer-compte">
@@ -140,16 +140,16 @@ ob_start();
 
         </form>
 
-        <div class="text-center mt-4">
-            <span class="text-secondary">
-                Vous avez déjà un compte ?
-            </span>
+            <div class="text-center mt-4">
+                <span class="text-secondary">
+                    Vous avez déjà un compte ?
+                </span>
 
-            <a href="index.php?action=afficherPageConnexion"
-               class="text-primary text-decoration-none fw-semibold">
-                Se connecter
-            </a>
-        </div>
+                <a href="index.php?action=afficherPageConnexion"
+                class="text-primary text-decoration-none fw-semibold">
+                    Se connecter
+                </a>
+            </div>
 
     </div>
 

@@ -83,43 +83,24 @@ ob_start();
 
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
-                                <label for="categorie" class="form-label fw-semibold">
-                                    Catégorie
-                                </label>
+                                <label for="categorie" class="form-label fw-semibold">Catégorie</label>
 
-                                <select class="form-select"
-                                        id="categorie"
-                                        name="categorie"
-                                        required>
-
-                                    <?php foreach ($categories as $id => $nom): ?>
-                                        <option value="<?= $id ?>"
-                                            <?= (int) $ticket['id_category'] === $id ? 'selected' : '' ?>>
-                                            <?= htmlspecialchars($nom) ?>
-                                        </option>
-                                    <?php endforeach; ?>
-
-                                </select>
+                               <input type="text" class="form-control"
+                                value ="<?php echo htmlspecialchars($ticket['category_name']) ?>" disabled>
+                                <div class="form-text">
+                                    La catégorie ne peut pas être modifiée. Créez un nouveau ticket si le problème a changé.
+                                </div>
 
                             </div>
 
                             <div class="col-md-6">
 
-                                <label for="priorite" class="form-label fw-semibold">
-                                    Priorité
-                                </label>
-                                <select class="form-select"
-                                        id="priorite"
-                                        name="priorite"
-                                        required>
-
-                                    <?php foreach ($priorites as $id => $nom): ?>
-                                        <option value="<?= $id ?>"
-                                            <?= (int) $ticket['id_priority'] === $id ? 'selected' : '' ?>>
-                                            <?= htmlspecialchars($nom) ?>
-                                        </option>
-                                    <?php endforeach; ?>
-                                </select>
+                                <label for="priorite" class="form-label fw-semibold">Priorité</label>
+                                <label class="form-label fw-semibold">Priorité</label>
+                                <input type="text" class="form-control" value="<?= htmlspecialchars($ticket['priorite']) ?>" disabled>
+                                <div class="form-text">
+                                    La priorité ne peut pas être modifiée.
+                                </div>
                             </div>
                         </div>
 

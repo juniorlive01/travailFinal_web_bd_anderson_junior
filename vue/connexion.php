@@ -41,11 +41,17 @@ ob_start();
 
         </div>
 
-        <?php if (isset($msgErreurConnexion)) : ?>
-            <div class="alert alert-warning">
-                <?= htmlspecialchars($msgErreurConnexion, ENT_QUOTES, 'UTF-8') ?>
-            </div>
-        <?php endif; //message pour confirmer les validations php du courriel et mot de passe mais pas encore implementé dans bd?>
+        <?php
+    if (isset($_SESSION['erreurs'])) {
+        // Récupère les erreurs et les formate pour l'affichage
+        $erreurs = implode("<br>", $_SESSION['erreurs']);
+        // htmlspecialchars n'est pas nécessaire ici car les erreurs sont générées en interne
+        // Affiche les erreurs dans une alerte Bootstrap
+        echo '<div class="alert alert-danger" role="alert">' . $erreurs . '</div>';
+        // Supprime les erreurs de la session après les avoir affichées
+        unset($_SESSION['erreurs']);
+    }
+    ?>
 
         <form method="post"
               action="index.php?action=connecter"
@@ -93,11 +99,8 @@ ob_start();
             </div>
 
             <button type="submit" class="btn btn-primary w-100 py-2">
-
                 <i class="bi bi-box-arrow-in-right me-2"></i>
-
                 Se connecter
-
             </button>
 
         </form>

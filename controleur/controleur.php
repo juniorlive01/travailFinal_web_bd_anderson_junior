@@ -1,6 +1,7 @@
-
 <?php
  require_once 'modele/modeleTicket.php';
+ require_once 'modele/modeleUtilisateur.php';
+
  const ID_UTILISATEUR_TEST = 3;
 
 function afficherPageConnexion()
@@ -21,13 +22,37 @@ function afficherPageAccueilEmploye(){
 
 function afficherPageNouveauTicket()
 {
+     if (!isset($_SESSION['utilisateur'])) {
+        header('Location: index.php?action=afficherPageConnexion');
+        exit;
+    }
+
     require 'vue/nouveauTicket.php';
 }
 
 
 function afficherPageMesTickets()
 {
-    $mesTickets = ModeleTicket::obtenirTicketsUtilisateur(ID_UTILISATEUR_TEST)->fetchAll();
+     // Vérifier si l'utilisateur est connecté
+    if (!isset($_SESSION['utilisateur'])) {
+        // Rediriger vers la page de connexion si l'utilisateur n'est pas connecté
+        header('Location: index.php?action=afficherPageConnexion');
+        exit;
+    }
+    $idUtilisateur = $_SESSION['utilisateur']['idUtilisateur'];
+    $mesTickets = ModeleTicket::obtenirTicketsUtilisateur($idUtilisateur)->fetchAll();
+
+    // Liste complète, seulement pour les compteurs
+    $tousMesTickets = ModeleTicket::obtenirTicketsUtilisateur($idUtilisateur)->fetchAll();
+
+    //extrait uniquement la colonne concernat le statut du ticket et compte chaque valeur pour 
+    // chaque type de statut.
+    $etapes = array_count_values(array_column($tousMesTickets, 'etape'));
+
+    $totalTickets = count($tousMesTickets); //compte le nombre total de ticket
+    $totalEnCours = ($etapes['ouvert'] ?? 0) + ($etapes['encours'] ?? 0);
+    $totalFermes  = $etapes['ferme'] ?? 0;
+
     require 'vue/mesTickets.php';
 }
 
@@ -102,8 +127,13 @@ function afficherPageTousLesTickets()
 }
 
 function afficherPageMiseAJour(){
+    if (!isset($_SESSION['utilisateur'])) {
+        // Rediriger vers la page de connexion si l'utilisateur n'est pas connecté
+        header('Location: index.php?action=afficherPageConnexion');
+        exit;
+    }
     $idTicket = (int) ($_GET['id'] ?? 0);
-    $idUtilisateur = ID_UTILISATEUR_TEST;   // TEMPORAIRE : plus tard, la session
+    $idUtilisateur = $_SESSION['utilisateur']['idUtilisateur'];   // TEMPORAIRE : plus tard, la session
 
     $ticket = ModeleTicket::obtenirTicketUtilisateur($idTicket, $idUtilisateur)->fetch();
 
@@ -178,8 +208,9 @@ function mettreAJourTicket()
     //$idCategorie = (int) ($_POST['categorie'] ?? 0);
     //$idPriorite  = (int) ($_POST['priorite'] ?? 0);
 
+    $idUtilisateur = $_SESSION['utilisateur']['idUtilisateur']; 
     $reussi = ModeleTicket::mettreAJourTicket(
-        $idTicket, ID_UTILISATEUR_TEST, $titre, $description);
+        $idTicket, $idUtilisateur , $titre, $description);
 
     if (!$reussi) {
         throw new Exception('Modification impossible : ticket introuvable ou fermé.');
@@ -205,17 +236,63 @@ function validationConnexion(){
     if (empty($motDePasse)) {
         $erreurs['motDePasse'] = 'Veuillez saisir votre mot de passe.';
     }
-
-    if (!empty($erreurs)) {
-        require 'vue/connexion.php';
-        return;
-    }
-
-    // La vérification des identifiants sera faite avec la base de données.
-    $msgErreurConnexion = ' vérification php correct, verification des identifiants a faire';
-
-    require 'vue/connexion.php';
+    return $erreurs;
 }
 
+function Connecter()
+{
+    $erreurs = validationConnexion();
+
+    if(!empty($erreurs)){
+        $_SESSION['erreurs'] = $erreurs;
+        header('Location: index.php?action=afficherPageConnexion');
+        exit;
+    }
+    $courriel = trim($_POST['courriel']);
+    $utilisateur = ModeleUtilisateurs::obtenirUtilisateurParCourriel($courriel)->fetch();
+
+    if (!$utilisateur || !password_verify($_POST['motDePasse'], $utilisateur['password_hash']) || !$utilisateur['is_active']) 
+    {
+        $_SESSION['erreurs'] = ['connexion' => 'Courriel ou mot de passe incorrect.'];
+        header('Location: index.php?action=afficherPageConnexion');
+        exit;
+    }
+     $_SESSION['utilisateur'] = 
+        [
+            'idUtilisateur' => (int)$utilisateur['id_user'],
+            'courriel' => $_POST['courriel'],
+            'prenom' => $utilisateur['first_name'],
+            'nom' => $utilisateur['last_name'],
+            'role'  => $utilisateur['role_name'],
+        ];
+
+    if ($utilisateur['role_name'] === 'Technicien') 
+        {
+        header('Location: index.php?action=afficherPageAccueilTechnicien');
+    } else 
+    {
+        header('Location: index.php?action=afficherPageMesTickets');
+    }
+    exit;
+}
+
+function deconnecter()
+{
+    // $_SESSION = []; //vide les données.
+    // Vider les données de la session
+    session_unset();
+     //le navigateur efface le cookie de session.
+    if (ini_get('session.use_cookies')) {
+        $p = session_get_cookie_params();
+        setcookie(session_name(), '', time() - 42000,
+            $p['path'], $p['domain'], $p['secure'], $p['httponly']);
+    }
+    
+    // Détruire la session pour déconnecter l'utilisateur
+    session_destroy();
+    // Rediriger vers la page d'accueil après la déconnexion
+    header('Location: index.php?action=afficherPageConnexion');
+    exit;
+}
 
 ?>

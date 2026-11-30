@@ -37,7 +37,7 @@ $afficherMenu = $afficherMenu ?? false;
 
 <!--pour afficher le menu en fonction du user(client ou TI)-->
 <?php if ($afficherMenu): ?>
-<header>
+<header class="sticky-top">
     <?php
     if (isset($espaceTechnicien) && $espaceTechnicien === true) {
         require_once 'vue/menuTechnicien.php';
@@ -53,15 +53,14 @@ $afficherMenu = $afficherMenu ?? false;
         <?= $contenu ?>
 
     </main>
-
+    
     <footer class="text-center py-3 border-top bg-white">
 
         <p class="mb-0 text-secondary">
             &copy; <?= date('Y') ?> Support Desk - Tous droits réservés
         </p>
-
     </footer>
-
+    
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
