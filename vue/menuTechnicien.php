@@ -1,5 +1,5 @@
 
-<nav class="navbar navbar-expand-lg bg-white py-3 border-bottom">
+<nav class="navbar navbar-expand-lg bg-white py-3 border-bottom sticky-top">
     <div class="container">
 
         <a class="navbar-brand d-flex align-items-center gap-2" href="#">

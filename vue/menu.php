@@ -1,5 +1,5 @@
 
-<nav class="navbar navbar-expand-lg bg-white py-3 border-bottom">
+<nav class="navbar navbar-expand-lg bg-white py-3 border-bottom sticky-top">
     <div class="container">
 
         
@@ -66,13 +66,24 @@
                 <div class="d-flex align-items-center gap-2">
 
                     <div class="user-avatar">
-                        A
+                        <?php echo htmlspecialchars(mb_strtoupper(mb_substr($_SESSION['utilisateur']['nom'], 0, 1))) ?>
                     </div>
 
+                    <div class="d-flex align-items-center gap-5">
+
                     <div class="d-none d-md-block">
-                        <div class="fw-semibold small">Anderson</div>
-                        <small class="text-secondary">Employé</small>
+                        <div class="fw-semibold small"><?php echo htmlspecialchars($_SESSION['utilisateur']['prenom'] . ' ' . $_SESSION['utilisateur']['nom']) ?></div>
+                        <small class="text-secondary"><?php echo htmlspecialchars($_SESSION['utilisateur']['role'])?></small>
                     </div>
+
+                    <div>
+                        <a href="index.php?action=deconnecter" class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-box-arrow-right me-1"></i>
+                            Se déconnecter
+                        </a>
+                    </div>
+
+                </div>
 
                 </div>
 
