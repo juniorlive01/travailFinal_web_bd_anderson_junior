@@ -93,12 +93,43 @@ class ModeleTicket
      ORDER BY t.creation_date DESC, t.id_ticket DESC"
 );
 
-        $req->bindParam(':etapeVide', $etape);
-        $req->bindParam(':etape', $etape);
-        $req->bindParam(':prioriteVide', $idPriorite, PDO::PARAM_INT);
-        $req->bindParam(':priorite', $idPriorite, PDO::PARAM_INT);
-        $req->bindParam(':categorieVide', $idCategorie, PDO::PARAM_INT);
-        $req->bindParam(':categorie', $idCategorie, PDO::PARAM_INT);
+
+
+// Filtre statut
+if ($etape == null) {
+    $req->bindValue(':etapeVide', null, PDO::PARAM_NULL);
+    $req->bindValue(':etape', null, PDO::PARAM_NULL);
+}
+else {
+    $req->bindValue(':etapeVide', $etape, PDO::PARAM_STR);
+    $req->bindValue(':etape', $etape, PDO::PARAM_STR);
+}
+
+// Filtre priorité
+if ($idPriorite == null) {
+    $req->bindValue(':prioriteVide', null, PDO::PARAM_NULL);
+    $req->bindValue(':priorite', null, PDO::PARAM_NULL);
+}
+else {
+    $req->bindValue(':prioriteVide', $idPriorite, PDO::PARAM_INT);
+    $req->bindValue(':priorite', $idPriorite, PDO::PARAM_INT);
+}
+
+// Filtre catégorie
+if ($idCategorie == null) {
+    $req->bindValue(':categorieVide', null, PDO::PARAM_NULL);
+    $req->bindValue(':categorie', null, PDO::PARAM_NULL);
+}
+else {
+    $req->bindValue(':categorieVide', $idCategorie, PDO::PARAM_INT);
+    $req->bindValue(':categorie', $idCategorie, PDO::PARAM_INT);
+}
+        // $req->bindParam(':etapeVide', $etape);
+        // $req->bindParam(':etape', $etape);
+        // $req->bindParam(':prioriteVide', $idPriorite, PDO::PARAM_INT);
+        // $req->bindParam(':priorite', $idPriorite, PDO::PARAM_INT);
+        // $req->bindParam(':categorieVide', $idCategorie, PDO::PARAM_INT);
+        // $req->bindParam(':categorie', $idCategorie, PDO::PARAM_INT);
 
 
 
@@ -110,6 +141,37 @@ $req->bindValue(':rechercheTitre', $rechercheSql);
 $req->bindValue(':rechercheCategorie', $rechercheSql);
 
 
+
+        $req->execute();
+
+        return $req;
+    }
+
+
+    public static function obtenirToutesLesCategories()
+    {
+        $connexion = BD::ObtenirConnexion();
+
+        $req = $connexion->prepare(
+            "SELECT id_category, category_name
+            FROM category
+            ORDER BY category_name"
+        );
+
+        $req->execute();
+
+        return $req;
+    }
+
+    public static function obtenirToutesLesPriorites()
+    {
+        $connexion = BD::ObtenirConnexion();
+
+        $req = $connexion->prepare(
+            "SELECT id_priority, level_name
+            FROM priority
+            ORDER BY id_priority"
+        );
 
         $req->execute();
 

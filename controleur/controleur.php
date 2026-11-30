@@ -44,12 +44,32 @@ function afficherPageTousLesTickets()
 {
     $etape = $_GET['etape'] ?? null;
     $recherche = $_GET['recherche'] ?? '';
+//envoyer categorie en format int
+   if (isset($_GET['categorie']) && $_GET['categorie'] != '') {
+        $idCategorie = (int) $_GET['categorie'];
+    }
+    else {
+        $idCategorie = null;
+    }
+    
+    $categories = modeleTicket::obtenirToutesLesCategories()->fetchAll();
 
-    // Tickets pour filtrer pour le tableau et autres choses
-    $tickets = modeleTicket::obtenirTousLesTickets($etape, null, null, $recherche)->fetchAll();
+// envoyer priorite en format int
+    if (isset($_GET['priorite']) && $_GET['priorite'] != '') {
+        $idPriorites = (int) $_GET['priorite'];
+    }
+    else {
+        $idPriorites = null;
+    }
 
-    //  tickets pour afficher sur les statistiques
+    $priorites = modeleTicket::obtenirToutesLesPriorites()->fetchAll();
+
+// Tickets pour filtrer pour le tableau et autres choses
+    $tickets = modeleTicket::obtenirTousLesTickets($etape, $idPriorites, $idCategorie, $recherche)->fetchAll();
+
+//  tickets pour afficher sur les statistiques
     $ticketsStatistiques = modeleTicket::obtenirTousLesTickets()->fetchAll();
+     
 
     require 'vue/toutLesTickets.php';
 }

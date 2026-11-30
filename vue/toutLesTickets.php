@@ -9,6 +9,14 @@ assert(is_array($tickets), 'La variable $tickets doit être un tableau.');
 assert(isset($ticketsStatistiques), 'La variable $ticketsStatistiques doit être définie.');
 assert(is_array($ticketsStatistiques), 'La variable $ticketsStatistiques doit être un tableau.');
 
+/** @var array $categories  */
+assert(isset($categories ), 'La variable $categories  doit être définie.');
+assert(is_array($categories ), 'La variable $categories  doit être un tableau.');
+
+/** @var array $priorites  */
+assert(isset($priorites), 'La variable $priorites  doit être définie.');
+assert(is_array($priorites ), 'La variable $priorites  doit être un tableau.');
+
 $titreOnglet = 'Tous les tickets';
 $afficherMenu = true;
 $espaceTechnicien = true;
@@ -133,23 +141,41 @@ formulaire pour envoyer les donnees a filtrer en GET -->
                 </select>
 
                 <!-- filtre categorie -->
-                <select class="form-select ticket-filter">
-                    <option value="">Toutes les catégories</option>
-                    <option>Matériel</option>
-                    <option>Logiciel</option>
-                    <option>Réseau</option>
-                    <option>Compte</option>
-                    <option>Autre</option>
-                </select>
+               <select class="form-select ticket-filter" name="categorie" onchange="this.form.submit()">
+                <option value="">Toutes les catégories</option>
 
-                <!-- filtre priorite -->
-                <select class="form-select ticket-filter">
-                    <option value="">Toutes les priorités</option>
-                    <option>Urgente</option>
-                    <option>Élevée</option>
-                    <option>Normale</option>
-                    <option>Faible</option>
-                </select>
+                <?php foreach ($categories as $categorie): ?>
+                    <option value="<?= (int)$categorie['id_category'] ?>"
+                        <?= (($_GET['categorie'] ?? '') == $categorie['id_category']) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($categorie['category_name']) ?>
+                    </option>
+                <?php endforeach; ?>
+
+            </select>
+
+                
+            <<!-- filtre priorite -->
+            <select class="form-select ticket-filter" name="priorite" onchange="this.form.submit()">
+                <option value="">Toutes les priorités</option>
+
+                <?php foreach ($priorites as $priorite): ?>
+
+                    <?php
+                    if (isset($_GET['priorite']) && $_GET['priorite'] == $priorite['id_priority']) {
+                        $selected = 'selected';
+                    }
+                    else {
+                        $selected = '';
+                    }
+                    ?>
+
+                    <option value="<?= (int)$priorite['id_priority'] ?>" <?= $selected ?>>
+                        <?= htmlspecialchars($priorite['level_name']) ?>
+                    </option>
+
+                <?php endforeach; ?>
+
+            </select>
 
             </div>
 
