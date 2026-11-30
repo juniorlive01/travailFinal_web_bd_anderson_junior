@@ -36,10 +36,36 @@ function afficherPagedetailTickets()
     require 'vue/detailTicket.php';
 }
 
+
+
 function afficherPageAccueilTechnicien()
 {
+    $tickets = modeleTicket::obtenirTousLesTickets()->fetchAll();
+
+    // pour les statistiques les statistiques
+    $ticketsOuverts = 0;
+    $ticketsEnCours = 0;
+    $ticketsFermes = 0;
+
+    foreach ($tickets as $ticket) {
+
+        if ($ticket['etape'] == 'ouvert') {
+            $ticketsOuverts++;
+        }
+        elseif ($ticket['etape'] == 'encours') {
+            $ticketsEnCours++;
+        }
+        elseif ($ticket['etape'] == 'ferme') {
+            $ticketsFermes++;
+        }
+    }
+
+    // pour les les 5 premiers tickets dans les demandes
+    $derniersTickets = array_slice($tickets, 0, 5);
+
     require 'vue/accueilTechnicien.php';
 }
+
 
 function afficherPageTousLesTickets()
 {

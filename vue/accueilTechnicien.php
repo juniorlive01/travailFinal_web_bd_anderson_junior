@@ -1,5 +1,8 @@
 
 <?php
+/** @var array $derniersTickets */
+assert(isset($derniersTickets), 'La variable $derniersTickets doit être définie.');
+assert(is_array($derniersTickets), 'La variable $derniersTickets doit être un tableau.');
 
 $titreOnglet = 'Espace technicien';
 $afficherMenu = true;
@@ -47,7 +50,7 @@ ob_start();
         <div class="col-md-4">
             <div class="stat-card">
                 <i class="bi bi-inbox text-primary"></i>
-                <h2>12</h2>
+                <h2><?= $ticketsOuverts ?></h2>
                 <p>Tickets ouverts</p>
             </div>
         </div>
@@ -55,7 +58,7 @@ ob_start();
         <div class="col-md-4">
             <div class="stat-card">
                 <i class="bi bi-arrow-repeat text-warning"></i>
-                <h2>08</h2>
+                <h2><?= $ticketsEnCours ?></h2>
                 <p>Tickets en cours</p>
             </div>
         </div>
@@ -63,7 +66,7 @@ ob_start();
         <div class="col-md-4">
             <div class="stat-card">
                 <i class="bi bi-check-circle text-success"></i>
-                <h2>35</h2>
+                <h2><?= $ticketsFermes ?></h2>
                 <p>Tickets fermés</p>
             </div>
         </div>
@@ -101,44 +104,50 @@ ob_start();
                 </thead>
 
                 <tbody>
-                    <tr>
-                        <td class="fw-semibold">#TK-024</td>
-                        <td>Anderson</td>
-                        <td>Problème de connexion Wi-Fi</td>
-                        <td><span class="priority-urgent">Urgente</span></td>
-                        <td><span class="badge text-bg-warning">En cours</span></td>
-                        <td>
-                            <a href="#" class="ticket-action">
-                                <i class="bi bi-eye"></i>
-                            </a>
-                        </td>
-                    </tr>
+                            <?php foreach ($derniersTickets as $ticket): ?>
 
-                    <tr>
-                        <td class="fw-semibold">#TK-023</td>
-                        <td>Marie Dupont</td>
-                        <td>Imprimante non détectée</td>
-                        <td><span class="priority-normal">Normale</span></td>
-                        <td><span class="badge text-bg-primary">Ouvert</span></td>
-                        <td>
-                            <a href="#" class="ticket-action">
-                                <i class="bi bi-eye"></i>
-                            </a>
-                        </td>
-                    </tr>
+                <tr>
+                    <td class="fw-semibold">
+                        #TK-<?= str_pad($ticket['id_ticket'], 3, '0', STR_PAD_LEFT) ?>
+                    </td>
 
-                    <tr>
-                        <td class="fw-semibold">#TK-022</td>
-                        <td>Jean Martin</td>
-                        <td>Installation de logiciel</td>
-                        <td><span class="priority-low">Faible</span></td>
-                        <td><span class="badge text-bg-success">Fermé</span></td>
-                        <td>
-                            <a href="#" class="ticket-action">
-                                <i class="bi bi-eye"></i>
-                            </a>
-                        </td>
-                    </tr>
+                    <td>
+                        <?= htmlspecialchars($ticket['first_name'] . ' ' . $ticket['last_name']) ?>
+                    </td>
+
+                    <td>
+                        <?= htmlspecialchars($ticket['title']) ?>
+                    </td>
+
+                    <td>
+                        <?= htmlspecialchars($ticket['priorite']) ?>
+                    </td>
+
+                    <td>
+
+                        <?php
+                        if ($ticket['etape'] == 'ouvert') {
+                            echo '<span class="badge text-bg-primary">Ouvert</span>';
+                        }
+                        elseif ($ticket['etape'] == 'encours') {
+                            echo '<span class="badge text-bg-warning">En cours</span>';
+                        }
+                        elseif ($ticket['etape'] == 'ferme') {
+                            echo '<span class="badge text-bg-success">Fermé</span>';
+                        }
+                        ?>
+
+                    </td>
+
+                    <td>
+                        <a href="index.php?action=afficherPageDetailTicketTechnicien&id=<?= (int)$ticket['id_ticket'] ?>"
+                        class="ticket-action">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                    </td>
+                </tr>
+
+            <?php endforeach; ?>
 
                 </tbody>
             </table>
