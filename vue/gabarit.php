@@ -35,18 +35,18 @@ $afficherMenu = $afficherMenu ?? false;
 
 <body class="min-vh-100 d-flex flex-column">
 
-<!--pour afficher le menu en fonction du user(client ou TI)-->
-<?php if ($afficherMenu): ?>
-<header class="sticky-top">
-    <?php
-    if (isset($espaceTechnicien) && $espaceTechnicien === true) {
-        require_once 'vue/menuTechnicien.php';
-    } else {
-        require_once 'vue/menu.php';
-    }
-    ?>
-</header>
-<?php endif; ?>
+    <!--pour afficher le menu en fonction du user(client ou TI)-->
+    <?php if ($afficherMenu): ?>
+    <header class="sticky-top">
+        <?php
+        if (isset($espaceTechnicien) && $espaceTechnicien === true) {
+            require_once 'vue/menuTechnicien.php';
+        } else {
+            require_once 'vue/menu.php';
+        }
+        ?>
+    </header>
+    <?php endif; ?>
 
     <main class="flex-fill">
 

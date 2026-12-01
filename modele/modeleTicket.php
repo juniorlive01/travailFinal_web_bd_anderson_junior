@@ -90,54 +90,36 @@ class ModeleTicket
                 OR c.category_name LIKE :rechercheCategorie)
             ORDER BY t.creation_date DESC, t.id_ticket DESC");
 
-<<<<<<< Updated upstream
+            // Filtre statut
+            if ($etape == null) {
+                $req->bindValue(':etapeVide', null, PDO::PARAM_NULL);
+                $req->bindValue(':etape', null, PDO::PARAM_NULL);
+            }
+            else {
+                $req->bindValue(':etapeVide', $etape, PDO::PARAM_STR);
+                $req->bindValue(':etape', $etape, PDO::PARAM_STR);
+            }
 
+            // Filtre priorité
+            if ($idPriorite == null) {
+                $req->bindValue(':prioriteVide', null, PDO::PARAM_NULL);
+                $req->bindValue(':priorite', null, PDO::PARAM_NULL);
+            }
+            else {
+                $req->bindValue(':prioriteVide', $idPriorite, PDO::PARAM_INT);
+                $req->bindValue(':priorite', $idPriorite, PDO::PARAM_INT);
+            }
 
-// Filtre statut
-if ($etape == null) {
-    $req->bindValue(':etapeVide', null, PDO::PARAM_NULL);
-    $req->bindValue(':etape', null, PDO::PARAM_NULL);
-}
-else {
-    $req->bindValue(':etapeVide', $etape, PDO::PARAM_STR);
-    $req->bindValue(':etape', $etape, PDO::PARAM_STR);
-}
-
-// Filtre priorité
-if ($idPriorite == null) {
-    $req->bindValue(':prioriteVide', null, PDO::PARAM_NULL);
-    $req->bindValue(':priorite', null, PDO::PARAM_NULL);
-}
-else {
-    $req->bindValue(':prioriteVide', $idPriorite, PDO::PARAM_INT);
-    $req->bindValue(':priorite', $idPriorite, PDO::PARAM_INT);
-}
-
-// Filtre catégorie
-if ($idCategorie == null) {
-    $req->bindValue(':categorieVide', null, PDO::PARAM_NULL);
-    $req->bindValue(':categorie', null, PDO::PARAM_NULL);
-}
-else {
-    $req->bindValue(':categorieVide', $idCategorie, PDO::PARAM_INT);
-    $req->bindValue(':categorie', $idCategorie, PDO::PARAM_INT);
-}
-        // $req->bindParam(':etapeVide', $etape);
-        // $req->bindParam(':etape', $etape);
-        // $req->bindParam(':prioriteVide', $idPriorite, PDO::PARAM_INT);
-        // $req->bindParam(':priorite', $idPriorite, PDO::PARAM_INT);
-        // $req->bindParam(':categorieVide', $idCategorie, PDO::PARAM_INT);
-        // $req->bindParam(':categorie', $idCategorie, PDO::PARAM_INT);
-=======
-            $req->bindParam(':etapeVide', $etape);
-            $req->bindParam(':etape', $etape);
-            $req->bindParam(':prioriteVide', $idPriorite, PDO::PARAM_INT);
-            $req->bindParam(':priorite', $idPriorite, PDO::PARAM_INT);
-            $req->bindParam(':categorieVide', $idCategorie, PDO::PARAM_INT);
-            $req->bindParam(':categorie', $idCategorie, PDO::PARAM_INT);
->>>>>>> Stashed changes
-
-
+            // Filtre catégorie
+            if ($idCategorie == null) {
+                $req->bindValue(':categorieVide', null, PDO::PARAM_NULL);
+                $req->bindValue(':categorie', null, PDO::PARAM_NULL);
+            }
+            else {
+                $req->bindValue(':categorieVide', $idCategorie, PDO::PARAM_INT);
+                $req->bindValue(':categorie', $idCategorie, PDO::PARAM_INT);
+            }
+    
 
             $rechercheSql = '%' . $recherche . '%';
 

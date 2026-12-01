@@ -132,6 +132,7 @@ ob_start();
                         <th>Priorité</th>
                         <th>Statut</th>
                         <th>Éditer</th>
+                        <th>Détails</th>
                     </tr>
                 </thead>
 
@@ -157,7 +158,7 @@ ob_start();
                         ?>
                         
                     <tr>
-                        <td class="fw-semibold">#<?php echo $ticket['id_ticket']; ?></td>
+                        <td class="fw-semibold">#TK-<?php echo $ticket['id_ticket']; ?></td>
                         <td><?php echo htmlspecialchars($ticket['title']) ?></td>
                         <td><?php echo htmlspecialchars($ticket['category_name']) ?></td>
                         <td><?php echo date('d/m/Y', strtotime($ticket['creation_date'])) ?></td>
@@ -166,6 +167,12 @@ ob_start();
                         <td>
                             <a href="index.php?action=afficherPageMiseAJour&id=<?= (int) $ticket['id_ticket'] ?>" class="ticket-action">
                                 <i class="bi bi-arrow-up-right"></i>
+                            </a>
+                        </td>
+                        <td class="fw-semibold">
+                            <a href="index.php?action=afficherPageDetailTicket&id=<?= (int) $ticket['id_ticket'] ?>"
+                            class="text-decoration-none">
+                                #TK-<?= (int) $ticket['id_ticket'] ?>
                             </a>
                         </td>
                     </tr>
