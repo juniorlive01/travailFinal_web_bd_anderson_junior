@@ -1,6 +1,14 @@
 
 <?php
-
+/** @var array $tickets */
+assert(isset($ticket), 'La variable $tickets doit être définie.');
+assert(is_array($ticket), 'La variable $tickets doit être un tableau.');
+assert(isset($messages));
+assert(is_array($messages));
+assert(isset($dernierId));
+assert(is_int($dernierId));
+assert(isset($notes));
+assert(is_array($notes));
 $titreOnglet = 'Gestion du ticket';
 $afficherMenu = true;
 $espaceTechnicien = true;
@@ -20,7 +28,8 @@ ob_start();
 
             <h2 class="fw-bold mt-3 mb-1">Problème de connexion Wi-Fi</h2>
             <p class="text-secondary mb-0">
-                Ticket #TK-024 · Soumis par Anderson
+                <strong>Ticket #TK-<?= (int) $ticket['id_ticket'] ?></strong>
+                <strong>soumis par : <?= htmlspecialchars($ticket['first_name'] . ' ' . $ticket['last_name']) ?></strong>
             </p>
         </div>
 
@@ -41,46 +50,25 @@ ob_start();
                     <span class="text-secondary small">2 messages</span>
                 </div>
 
-                <div class="message-item mb-4">
-                    <div class="d-flex gap-3">
-                        <div class="message-avatar employee-avatar">A</div>
+                <div id="conversation" data-id-ticket="<?= (int) $ticket['id_ticket'] ?>">
 
-                        <div class="flex-fill">
-                            <div class="d-flex justify-content-between flex-wrap gap-2">
-                                <strong>Ngoulboutara</strong>
-                                <small class="text-secondary">22 nov. 2026 · 09:30</small>
-                            </div>
+                    <?php if (empty($m)): ?>
+                        <p class="text-secondary">Aucun message pour le moment.</p>
+                    <?php endif; ?>
 
-                            <div class="message-bubble mt-2">
-                                Bonjour, je n'arrive plus à me connecter au réseau Wi-Fi
-                                de l'établissement depuis ce matin.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                    <?php foreach ($messages as $m): ?>
+                        <?php require 'vue/messagePublic.php' ?>
+                    <?php endforeach; ?>
 
-                <div class="message-item mb-4">
-                    <div class="d-flex gap-3">
-                        <div class="message-avatar technician-avatar">T</div>
-
-                        <div class="flex-fill">
-                            <div class="d-flex justify-content-between flex-wrap gap-2">
-                                <strong>Technicien TI</strong>
-                                <small class="text-secondary">22 nov. 2026 · 10:15</small>
-                            </div>
-
-                            <div class="message-bubble technician-bubble mt-2">
-                                yess Ngoulboutara, nous avons bien reçu votre demande.
-                                Nous vérifions actuellement le problème réseau.
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
                 <hr class="my-4">
 
                 <!-- Réponse publique -->
-                <form action="#" method="post" class="needs-validation" novalidate>
+                <form action="index.php?action=envoyerEvenement" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+                    <input type="hidden" name="id_ticket" value="<?= (int) $ticket['id_ticket'] ?>">
+                    <input type= "hidden" name="prive" value="0">
+
                     <label for="reponse" class="form-label fw-semibold">
                         Répondre au client
                     </label>
@@ -98,17 +86,14 @@ ob_start();
                             Pièce jointe <span class="text-secondary fw-normal">(facultatif)</span>
                         </label>
 
-                        <input type="file"
-                               class="form-control"
-                               id="pieceJointe"
-                               name="pieceJointe"
-                               accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+                        <input type="file" class="form-control"  id="pieceJointe" name="pieceJointe" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
 
                         <div class="form-text">
                             Formats acceptés : JPG, PNG, PDF et DOCX.
                         </div>
 
                     </div>
+                    
 
                     <div class="d-flex justify-content-end">
                         <button type="submit" class="btn btn-primary px-4">
@@ -133,18 +118,22 @@ ob_start();
                     L'employé ne peut pas les consulter.
                 </p>
 
-                <div class="private-note mb-3">
-                    <div class="d-flex justify-content-between flex-wrap gap-2">
-                        <strong>Technicien TI</strong>
-                        <small class="text-secondary">22 nov. 2026 · 10:30</small>
-                    </div>
-                    <p class="mb-0 mt-2">
-                        Vérifier le routeur de l'étage avant de contacter
-                        le fournisseur réseau.
-                    </p>
+                <div id="notes-privees">
+
+                    <?php if (empty($n)): ?>
+                        <p class="text-secondary small">Aucune note privée.</p>
+                    <?php endif; ?>
+
+                    <?php foreach ($notes as $n): ?>
+                        <?php require 'vue/messagePrive.php' ?>
+                    <?php endforeach; ?>
+
                 </div>
 
-                <form action="#" method="post" class="needs-validation" novalidate>
+                <form action="index.php?action=envoyerEvenement" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+                    <input type="hidden" name="id_ticket" value="<?= (int) $ticket['id_ticket'] ?>">
+                    <input type="hidden" name="prive" value="1">
+
                     <label for="notePrivee" class="form-label fw-semibold">
                         Ajouter une note privée
                     </label>
@@ -182,9 +171,11 @@ ob_start();
                     </label>
 
                     <select class="form-select mb-3" id="statut" name="statut" required>
-                        <option value="ouvert">Ouvert</option>
+                        <option value="ouvert">Nouveau</option>
                         <option value="encours" selected>En cours</option>
                         <option value="ferme">Fermé</option>
+                        <option value="ferme">En attente</option>
+                        <option value="ferme">Assigné</option>
                     </select>
 
                     <button type="submit" class="btn btn-primary w-100">
@@ -200,27 +191,27 @@ ob_start();
 
                 <div class="detail-row">
                     <span>Référence</span>
-                    <strong>#TK-024</strong>
+                    <strong>#TK-<?php echo (int) $ticket['id_ticket'] ?></strong>
                 </div>
 
                 <div class="detail-row">
                     <span>Employé</span>
-                    <strong>Anderson</strong>
+                    <strong><?= htmlspecialchars($ticket['first_name'] . ' ' . $ticket['last_name']) ?></strong>
                 </div>
 
                 <div class="detail-row">
                     <span>Catégorie</span>
-                    <strong>Réseau</strong>
+                    <strong><?= htmlspecialchars($ticket['category_name']) ?></strong>
                 </div>
 
                 <div class="detail-row">
                     <span>Priorité</span>
-                    <strong class="text-danger">Urgente</strong>
+                    <strong><?= htmlspecialchars($ticket['priorite']) ?></strong>
                 </div>
 
                 <div class="detail-row">
                     <span>Date de création</span>
-                    <strong>22 nov. 2026</strong>
+                    <strong><?= date('d/m/Y H:i', strtotime($ticket['creation_date'])) ?></strong>
                 </div>
 
             </div>
@@ -230,6 +221,7 @@ ob_start();
     </div>
 
 </div>
+<script src="public/js/messagerie.js"></script>
 
 <?php
 $contenu = ob_get_clean();

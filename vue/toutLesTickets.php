@@ -154,7 +154,7 @@ formulaire pour envoyer les donnees a filtrer en GET -->
             </select>
 
                 
-            <<!-- filtre priorite -->
+            <!-- filtre priorite -->
             <select class="form-select ticket-filter" name="priorite" onchange="this.form.submit()">
                 <option value="">Toutes les priorités</option>
 
@@ -273,7 +273,7 @@ formulaire pour envoyer les donnees a filtrer en GET -->
     <td>
         <!-- transmet l'id du ticket clické au lien -->
         <a href="index.php?action=afficherPageDetailTicketTechnicien&id=<?= (int) $ticket['id_ticket'] ?>"
-class="ticket-action">
+            class="ticket-action">
             <i class="bi bi-eye"></i>
         </a>
     </td>

@@ -128,7 +128,26 @@ else {
         // $req->bindParam(':categorieVide', $idCategorie, PDO::PARAM_INT);
         // $req->bindParam(':categorie', $idCategorie, PDO::PARAM_INT);
 
+            // Filtre priorité
+            if ($idPriorite == null) {
+                $req->bindValue(':prioriteVide', null, PDO::PARAM_NULL);
+                $req->bindValue(':priorite', null, PDO::PARAM_NULL);
+            }
+            else {
+                $req->bindValue(':prioriteVide', $idPriorite, PDO::PARAM_INT);
+                $req->bindValue(':priorite', $idPriorite, PDO::PARAM_INT);
+            }
 
+            // Filtre catégorie
+            if ($idCategorie == null) {
+                $req->bindValue(':categorieVide', null, PDO::PARAM_NULL);
+                $req->bindValue(':categorie', null, PDO::PARAM_NULL);
+            }
+            else {
+                $req->bindValue(':categorieVide', $idCategorie, PDO::PARAM_INT);
+                $req->bindValue(':categorie', $idCategorie, PDO::PARAM_INT);
+            }
+    
 
             $rechercheSql = '%' . $recherche . '%';
 

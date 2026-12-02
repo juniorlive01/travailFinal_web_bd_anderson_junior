@@ -49,8 +49,8 @@ try{
             afficherPageMesTickets();
             break;
 
-        case 'afficherPageDetailTickets':
-            afficherPageDetailTickets();
+        case 'afficherPageDetailTicket':
+            afficherPageDetailTicket();
             break;
 
         case 'afficherPageAccueilTechnicien':
@@ -72,6 +72,12 @@ try{
             break;
         case 'deconnecter':
             deconnecter();
+            break;
+        case 'envoyerEvenement':
+            envoyerEvenement();
+            break;
+        case 'evenement':
+            Evenemnet();
             break;
 
         default:
