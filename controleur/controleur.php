@@ -110,6 +110,10 @@ function afficherPageAccueilTechnicien()
 
 function afficherPageTousLesTickets()
 {
+     if (!isset($_SESSION['utilisateur'])) {
+        header('Location: index.php?action=afficherPageConnexion');
+        exit;
+    }
     $etape = $_GET['etape'] ?? null;
     $recherche = $_GET['recherche'] ?? '';
 //envoyer categorie en format int
@@ -379,8 +383,8 @@ function envoyerEvenement() {
         exit;
     }
 
-    $idTicket = (int) ($_POST['id_ticket'] ?? 0);
-    $estPrive = $estTechnicien && ($_POST['prive'] ?? '0') === '1';
+    $idTicket = (int) ($_GET['id_ticket'] ?? 0);
+    $estPrive = $estTechnicien && ($_GET['prive'] ?? '0') === '1';
 
     if ($estPrive) {
         $message = trim($_POST['notePrivee'] ?? '');
