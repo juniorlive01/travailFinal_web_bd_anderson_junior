@@ -191,6 +191,26 @@ function validationInscription(){
         return;
     }
 
+
+        // Vérifier si le courriel existe déjà
+    $utilisateurExistant = ModeleUtilisateurs::obtenirUtilisateurParCourriel($courriel)->fetch();
+
+    if ($utilisateurExistant) {
+        $erreurs['courriel'] = 'Ce courriel est déjà utilisé.';
+        require 'vue/inscription.php';
+        return;
+    }
+
+    // Hacher le mot de passe
+    $motDePasseHache = password_hash($motDePasse, PASSWORD_DEFAULT);
+
+    // Inscrire l'utilisateur
+    ModeleUtilisateurs::inscrireEmploye($nom,$prenom,$courriel,$motDePasseHache);
+
+    // Redirection après inscription
+    header('Location: index.php?action=afficherPageConnexion');
+    exit;
+
     //validation temporaire,a supprimer tantot!!!
     $msgSucces = 'Toutes les validations sont réussies ! Le formulaire est valide.';
 

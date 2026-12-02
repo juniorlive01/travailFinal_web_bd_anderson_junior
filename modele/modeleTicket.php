@@ -90,7 +90,6 @@ class ModeleTicket
                 OR c.category_name LIKE :rechercheCategorie)
             ORDER BY t.creation_date DESC, t.id_ticket DESC");
 
-<<<<<<< Updated upstream
 
 
 // Filtre statut
@@ -128,14 +127,6 @@ else {
         // $req->bindParam(':priorite', $idPriorite, PDO::PARAM_INT);
         // $req->bindParam(':categorieVide', $idCategorie, PDO::PARAM_INT);
         // $req->bindParam(':categorie', $idCategorie, PDO::PARAM_INT);
-=======
-            $req->bindParam(':etapeVide', $etape);
-            $req->bindParam(':etape', $etape);
-            $req->bindParam(':prioriteVide', $idPriorite, PDO::PARAM_INT);
-            $req->bindParam(':priorite', $idPriorite, PDO::PARAM_INT);
-            $req->bindParam(':categorieVide', $idCategorie, PDO::PARAM_INT);
-            $req->bindParam(':categorie', $idCategorie, PDO::PARAM_INT);
->>>>>>> Stashed changes
 
 
 

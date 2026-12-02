@@ -8,6 +8,8 @@ USE ticket_manager;
 SET NAMES utf8mb4;
 SELECT * FROM role;
 
+
+
 -- Mot de passe de TOUS les comptes de test : Support#2026 (hash bcrypt valide, compatible password_verify)
 SET @pwd := '$2y$10$ZJuh7E2L.YwOYvS5iH/KK.4NlOrB4hAP/TgwlUzIsLHmP2CqI3thC';
 
@@ -355,3 +357,5 @@ INSERT INTO action (id_action, description, quantity, unit_cost, execution_date,
 (3, 'Clavier USB de remplacement',                  1, 20.00, '2026-10-29 08:30:00', 6,  7),
 (4, 'Licence Adobe Acrobat Pro (mensuelle)',        1, 19.99, '2026-10-21 08:45:00', 4,  10),
 (5, 'Câble réseau Cat6 de 2 m',                     2, 4.50,  '2026-11-05 11:30:00', 11, 11);
+
+
