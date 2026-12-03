@@ -40,6 +40,12 @@ function afficherPageMesTickets()
         header('Location: index.php?action=afficherPageConnexion');
         exit;
     }
+//seul le technicien peut voir sa page ainsi que l'utilisateur
+      if ($_SESSION['utilisateur']['role'] !== 'Utilisateur') {
+        header('Location: index.php?action=afficherPageConnexion');
+        exit;
+    }
+
     $idUtilisateur = $_SESSION['utilisateur']['idUtilisateur'];
     $mesTickets = ModeleTicket::obtenirTicketsUtilisateur($idUtilisateur)->fetchAll();
 
@@ -81,6 +87,18 @@ function afficherPageDetailTicket() {
 
 function afficherPageAccueilTechnicien()
 {
+    //seul le technicien peut acceder a ca page 
+    if (!isset($_SESSION['utilisateur'])) {
+    header('Location: index.php?action=afficherPageConnexion');
+    exit;
+}
+
+if ($_SESSION['utilisateur']['role'] !== 'Technicien') {
+    header('Location: index.php?action=afficherPageMesTickets');
+    exit;
+}
+
+
     $tickets = modeleTicket::obtenirTousLesTickets()->fetchAll();
 
     // pour les statistiques les statistiques
@@ -110,6 +128,18 @@ function afficherPageAccueilTechnicien()
 
 function afficherPageTousLesTickets()
 {
+    //seul le technicien peut acceder a ca page
+    if (!isset($_SESSION['utilisateur'])) {
+    header('Location: index.php?action=afficherPageConnexion');
+    exit;
+}
+
+if ($_SESSION['utilisateur']['role'] !== 'Technicien') {
+    header('Location: index.php?action=afficherPageMesTickets');
+    exit;
+}
+
+
     $etape = $_GET['etape'] ?? null;
     $recherche = $_GET['recherche'] ?? '';
 //envoyer categorie en format int
