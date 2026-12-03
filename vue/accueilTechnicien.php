@@ -13,14 +13,9 @@ ob_start();
 
 <div class="container dashboard-container py-5">
 
-
     <div class="mb-4">
         <span class="text-primary fw-semibold small">ESPACE TECHNICIEN</span>
-        <h2 class="fw-bold mt-2 mb-1">Bonjour, Zaparo le Technicien !</h2>
-
-        <!-- <p class="text-secondary mb-0">
-            Voici un aperçu de l'activité du support informatique.
-        </p> -->
+        <h2 class="fw-bold mt-2 mb-1">Bonjour , <?php echo htmlspecialchars($_SESSION['utilisateur']['prenom']) . " " . ($_SESSION['utilisateur']['nom'])?> le technicien</h2>
     </div>
 
 

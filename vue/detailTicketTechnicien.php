@@ -65,9 +65,7 @@ ob_start();
                 <hr class="my-4">
 
                 <!-- Réponse publique -->
-                <form action="index.php?action=envoyerEvenement" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
-                    <input type="hidden" name="id_ticket" value="<?= (int) $ticket['id_ticket'] ?>">
-                    <input type= "hidden" name="prive" value="0">
+                <form action="index.php?action=envoyerEvenement&id_ticket = <?= (int) $ticket['id_ticket'] ?>" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
 
                     <label for="reponse" class="form-label fw-semibold">
                         Répondre au client
@@ -130,10 +128,7 @@ ob_start();
 
                 </div>
 
-                <form action="index.php?action=envoyerEvenement" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
-                    <input type="hidden" name="id_ticket" value="<?= (int) $ticket['id_ticket'] ?>">
-                    <input type="hidden" name="prive" value="1">
-
+                <form action="index.php?action=envoyerEvenement&id_ticket = <?= (int) $ticket['id_ticket'] ?>" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
                     <label for="notePrivee" class="form-label fw-semibold">
                         Ajouter une note privée
                     </label>

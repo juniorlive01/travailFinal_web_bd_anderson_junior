@@ -18,6 +18,27 @@ ob_start();
   <!-- on vas doit remplacer tout les données fictives temporaire tels que le No de ticket en des objet dynamiques en JS-->
 
 <div class="container py-5">
+    
+    <div class="welcome-banner mb-4">
+
+        <div>
+            <span class="small">BESOIN D'ASSISTANCE ?</span>
+
+            <h2 class="mt-2">Un problème informatique ?</h2>
+
+            <p class="mb-3">
+                Créez une demande et l'équipe d'Anderson&Junior vous répondra.
+            </p>
+
+            <a href="index.php?action=afficherPageNouveauTicket" class="btn btn-light">
+                <i class="bi bi-plus-lg me-2"></i>
+                Créer un ticket
+            </a>
+        </div>
+
+        <i class="bi bi-headset banner-icon"></i>
+
+    </div>
 
 
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">

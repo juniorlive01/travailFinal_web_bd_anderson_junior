@@ -1,0 +1,168 @@
+<?php
+ require_once 'modele/modeleTicket.php';
+ require_once 'modele/modeleUtilisateur.php';
+ require_once 'modele/modeleEvenement.php';
+
+function afficherPageNouveauTicket()
+{
+     if (!isset($_SESSION['utilisateur'])) {
+        header('Location: index.php?action=afficherPageConnexion');
+        exit;
+    }
+
+    require 'vue/nouveauTicket.php';
+}
+
+
+function afficherPageMesTickets()
+{
+     // Vérifier si l'utilisateur est connecté
+    if (!isset($_SESSION['utilisateur'])) {
+        // Rediriger vers la page de connexion si l'utilisateur n'est pas connecté
+        header('Location: index.php?action=afficherPageConnexion');
+        exit;
+    }
+    $idUtilisateur = $_SESSION['utilisateur']['idUtilisateur'];
+    $mesTickets = ModeleTicket::obtenirTicketsUtilisateur($idUtilisateur)->fetchAll();
+
+    // Liste complète, seulement pour les compteurs
+    $tousMesTickets = ModeleTicket::obtenirTicketsUtilisateur($idUtilisateur)->fetchAll();
+
+    //extrait uniquement la colonne concernat le statut du ticket et compte chaque valeur pour 
+    // chaque type de statut.
+    $etapes = array_count_values(array_column($tousMesTickets, 'etape'));
+
+    $totalTickets = count($tousMesTickets); //compte le nombre total de ticket
+    $totalEnCours = ($etapes['ouvert'] ?? 0) + ($etapes['encours'] ?? 0);
+    $totalFermes  = $etapes['ferme'] ?? 0;
+
+    require 'vue/mesTickets.php';
+}
+
+function afficherPageDetailTicket() {
+    exigerConnexion('Utilisateur');
+
+    $idTicket      = (int) ($_GET['id'] ?? 0);
+    $idUtilisateur = $_SESSION['utilisateur']['idUtilisateur'];
+
+    $ticket = ModeleTicket::obtenirTicketUtilisateur($idTicket, $idUtilisateur)->fetch();
+
+    if ($ticket === false) {
+        http_response_code(404);
+        $msgErreur = 'Ticket introuvable.';
+        require 'vue/erreur.php';
+        exit;
+    }
+
+    $messages = ModeleEvenement::obtenirEvenementsUtilisateur($idTicket, $idUtilisateur)->fetchAll();
+
+    require 'vue/detailTicket.php';
+}
+
+function afficherPageTousLesTickets()
+{
+     if (!isset($_SESSION['utilisateur'])) {
+        header('Location: index.php?action=afficherPageConnexion');
+        exit;
+    }
+    $etape = $_GET['etape'] ?? null;
+    $recherche = $_GET['recherche'] ?? '';
+//envoyer categorie en format int
+   if (isset($_GET['categorie']) && $_GET['categorie'] != '') {
+        $idCategorie = (int) $_GET['categorie'];
+    }
+    else {
+        $idCategorie = null;
+    }
+    
+    $categories = modeleTicket::obtenirToutesLesCategories()->fetchAll();
+
+// envoyer priorite en format int
+    if (isset($_GET['priorite']) && $_GET['priorite'] != '') {
+        $idPriorites = (int) $_GET['priorite'];
+    }
+    else {
+        $idPriorites = null;
+    }
+
+    $priorites = modeleTicket::obtenirToutesLesPriorites()->fetchAll();
+
+// Tickets pour filtrer pour le tableau et autres choses
+    $tickets = modeleTicket::obtenirTousLesTickets($etape, $idPriorites, $idCategorie, $recherche)->fetchAll();
+
+//  tickets pour afficher sur les statistiques
+    $ticketsStatistiques = modeleTicket::obtenirTousLesTickets()->fetchAll();
+     
+
+    require 'vue/toutLesTickets.php';
+}
+
+function afficherPageMiseAJour(){
+    if (!isset($_SESSION['utilisateur'])) {
+        // Rediriger vers la page de connexion si l'utilisateur n'est pas connecté
+        header('Location: index.php?action=afficherPageConnexion');
+        exit;
+    }
+    $idTicket = (int) ($_GET['id'] ?? 0);
+    $idUtilisateur = $_SESSION['utilisateur']['idUtilisateur'];   // TEMPORAIRE : plus tard, la session
+
+    $ticket = ModeleTicket::obtenirTicketUtilisateur($idTicket, $idUtilisateur)->fetch();
+
+    if (!$ticket) {
+        throw new Exception('404 : Ticket introuvable');
+        exit;
+    }
+
+    require 'vue/MettreAjourTicket.php';
+}
+
+function afficherPageDetailTicketTechnicien()
+{
+    exigerConnexion('Technicien');
+    $idTicket = (int) ($_GET['id'] ?? 0);
+    $ticket = ModeleTicket::obtenirTicketTechnicien($idTicket)->fetch();
+    if ($ticket === false) {
+        http_response_code(404);
+        $msgErreur = 'Ticket introuvable.';
+        require 'vue/erreur.php';
+        exit;
+    }
+    $evenements = ModeleEvenement::obtenirEvenementsTechnicien($idTicket)->fetchAll();
+    $messages = [];
+    $notes    = [];
+
+    foreach ($evenements as $evenement) {
+        if ($evenement['is_private'] == 0) {
+            $messages[] = $evenement;
+        } else {
+            $notes[] = $evenement;
+        }
+    }
+
+    //id du dernier evenement
+    $dernierId = $evenements ? (int) end($evenements)['id_event'] : 0;
+    require 'vue/detailTicketTechnicien.php';
+}
+
+
+function mettreAJourTicket()
+{
+    $idTicket    = (int) ($_POST['idTicket'] ?? 0);
+    $titre       = trim($_POST['sujet'] ?? '');
+    $description = trim($_POST['description'] ?? '');
+    //$idCategorie = (int) ($_POST['categorie'] ?? 0);
+    //$idPriorite  = (int) ($_POST['priorite'] ?? 0);
+
+    $idUtilisateur = $_SESSION['utilisateur']['idUtilisateur']; 
+    $reussi = ModeleTicket::mettreAJourTicket(
+        $idTicket, $idUtilisateur , $titre, $description);
+
+    if (!$reussi) {
+        throw new Exception('Modification impossible : ticket introuvable ou fermé.');
+    }
+
+    header('Location: index.php?action=afficherPageMesTickets');
+    exit;
+}
+
+?>

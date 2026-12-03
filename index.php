@@ -8,7 +8,10 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('Pragma: no-cache');
 header('Expires: 0');
 
-require 'controleur/controleur.php';
+require 'controleur/controleurTicket.php';
+require 'controleur/controleurUtilisateur.php';
+require 'controleur/controleurFichier.php';
+require 'controleur/controleurEvenement.php';
 
 try{
     if(!isset($_GET['action'])){
