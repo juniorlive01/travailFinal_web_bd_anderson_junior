@@ -92,35 +92,35 @@ class ModeleTicket
 
 
 
-// Filtre statut
-if ($etape == null) {
-    $req->bindValue(':etapeVide', null, PDO::PARAM_NULL);
-    $req->bindValue(':etape', null, PDO::PARAM_NULL);
-}
-else {
-    $req->bindValue(':etapeVide', $etape, PDO::PARAM_STR);
-    $req->bindValue(':etape', $etape, PDO::PARAM_STR);
-}
+        // Filtre statut
+        if ($etape == null) {
+            $req->bindValue(':etapeVide', null, PDO::PARAM_NULL);
+            $req->bindValue(':etape', null, PDO::PARAM_NULL);
+        }
+        else {
+            $req->bindValue(':etapeVide', $etape, PDO::PARAM_STR);
+            $req->bindValue(':etape', $etape, PDO::PARAM_STR);
+        }
 
-// Filtre priorité
-if ($idPriorite == null) {
-    $req->bindValue(':prioriteVide', null, PDO::PARAM_NULL);
-    $req->bindValue(':priorite', null, PDO::PARAM_NULL);
-}
-else {
-    $req->bindValue(':prioriteVide', $idPriorite, PDO::PARAM_INT);
-    $req->bindValue(':priorite', $idPriorite, PDO::PARAM_INT);
-}
+        // Filtre priorité
+        if ($idPriorite == null) {
+            $req->bindValue(':prioriteVide', null, PDO::PARAM_NULL);
+            $req->bindValue(':priorite', null, PDO::PARAM_NULL);
+        }
+        else {
+            $req->bindValue(':prioriteVide', $idPriorite, PDO::PARAM_INT);
+            $req->bindValue(':priorite', $idPriorite, PDO::PARAM_INT);
+        }
 
-// Filtre catégorie
-if ($idCategorie == null) {
-    $req->bindValue(':categorieVide', null, PDO::PARAM_NULL);
-    $req->bindValue(':categorie', null, PDO::PARAM_NULL);
-}
-else {
-    $req->bindValue(':categorieVide', $idCategorie, PDO::PARAM_INT);
-    $req->bindValue(':categorie', $idCategorie, PDO::PARAM_INT);
-}
+        // Filtre catégorie
+        if ($idCategorie == null) {
+            $req->bindValue(':categorieVide', null, PDO::PARAM_NULL);
+            $req->bindValue(':categorie', null, PDO::PARAM_NULL);
+        }
+        else {
+            $req->bindValue(':categorieVide', $idCategorie, PDO::PARAM_INT);
+            $req->bindValue(':categorie', $idCategorie, PDO::PARAM_INT);
+        }
         // $req->bindParam(':etapeVide', $etape);
         // $req->bindParam(':etape', $etape);
         // $req->bindParam(':prioriteVide', $idPriorite, PDO::PARAM_INT);
@@ -167,7 +167,6 @@ else {
     public static function obtenirToutesLesCategories()
     {
         $connexion = BD::ObtenirConnexion();
-
         $req = $connexion->prepare(
             "SELECT id_category, category_name
             FROM category
@@ -395,4 +394,53 @@ else {
 
         return $req->execute();
     }
+
+
+    public static function changerStatutTicket(int $idTicket, int $idTechnicien, string $nomStatut)
+    {
+        $statutsValides = ['Nouveau', 'Assigné', 'En cours', 'En attente', 'Résolu', 'Annulé'];
+
+        if (!in_array($nomStatut, $statutsValides, true)) {
+            return false;
+        }
+        $connexion = BD::ObtenirConnexion();
+        $connexion->beginTransaction();
+
+        try {
+            if ($nomStatut === 'Assigné' || $nomStatut === 'En cours' || $nomStatut === 'En attente') {
+                $req = $connexion->prepare(
+                    "SELECT COUNT(*) FROM assignment WHERE id_ticket = :idTicket AND end_date IS NULL"
+                );
+                $req->bindParam(':idTicket', $idTicket, PDO::PARAM_INT);
+                $req->execute();
+
+                if ((int) $req->fetchColumn() === 0) {
+                    $req = $connexion->prepare(
+                        "INSERT INTO assignment (start_date, id_ticket, id_user)
+                        VALUES (NOW(), :idTicket, :idTechnicien)"
+                    );
+                    $req->bindParam(':idTicket', $idTicket, PDO::PARAM_INT);
+                    $req->bindParam(':idTechnicien', $idTechnicien, PDO::PARAM_INT);
+                    $req->execute();
+                }
+                } else {
+                    $req = $connexion->prepare(
+                        "UPDATE assignment SET end_date = NOW()
+                        WHERE id_ticket = :idTicket AND end_date IS NULL"
+                    );
+                    $req->bindParam(':idTicket', $idTicket, PDO::PARAM_INT);
+                    $req->execute();
+                }
+
+            self::ajouterHistorique($connexion, $idTicket, $idTechnicien, $nomStatut);
+
+            $connexion->commit();
+
+            return true;
+        } catch (PDOException $e) {
+            $connexion->rollBack();
+            throw $e;
+        }
+    }
 }
+

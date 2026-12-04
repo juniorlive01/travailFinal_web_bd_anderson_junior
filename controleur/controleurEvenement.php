@@ -4,21 +4,6 @@
  require_once 'modele/modeleEvenement.php';
  require_once 'modele/modeleFicher.php';
 
-
- function exigerConnexion(?string $role = null) {
-    if (!isset($_SESSION['utilisateur'])) {
-        header('Location: index.php?action=afficherPageConnexion');
-        exit;
-    }
-
-    if ($role !== null && $_SESSION['utilisateur']['role'] !== $role) {
-        http_response_code(403);
-        exit('Accès refusé');
-    }
-}
-
-
-
 function envoyerEvenement() {
 
     exigerConnexion();
@@ -31,9 +16,15 @@ function envoyerEvenement() {
         exit;
     }
 
-    // Récupérer les informations du formulaire
-    $idTicket = (int) ($_POST['id_ticket'] ?? 0);
-    $estPrive = $estTechnicien && ($_POST['prive'] ?? '0') === '1';
+    $idTicket = (int) ($_GET['id_ticket'] ?? 0);
+    $estPrive = false;
+    if ($estTechnicien) {
+        $valeurPrive = $_GET['prive'] ?? '0';
+
+        if ($valeurPrive === '1') {
+            $estPrive = true;
+        }
+    }
 
     $idUtilisateur = $_SESSION['utilisateur']['idUtilisateur'];
 
@@ -98,9 +89,9 @@ function envoyerEvenement() {
 
     // Rediriger vers le bon espace
     if ($estTechnicien) {
-        header('Location: index.php?action=afficherPageDetailTicketTechnicien&id=' . $idTicket);
+        header("Location: index.php?action=afficherPageDetailTicketTechnicien&id=$idTicket");
     } else {
-        header('Location: index.php?action=afficherPageDetailTicket&id=' . $idTicket);
+        header("Location: index.php?action=afficherPageDetailTicket&id=$idTicket");
     }
 
     exit;
@@ -149,9 +140,18 @@ function Evenemnet(){
 
     $idTicket      = (int) ($_GET['id'] ?? 0);
     $apres         = (int) ($_GET['apres'] ?? 0);
-    $type          = ($_GET['type'] ?? 'messages') === 'notes' ? 'notes' : 'messages';
     $role          = $_SESSION['utilisateur']['role'];
     $idUtilisateur = $_SESSION['utilisateur']['idUtilisateur'];
+    $typeDemande = 'messages';
+
+    if (isset($_GET['type'])) {
+        $typeDemande = $_GET['type'];
+    }
+    if ($typeDemande === 'notes') {
+        $type = 'notes';
+    } else {
+        $type = 'messages';
+    }
 
     if ($role === 'Technicien') {
         $evenements = ModeleEvenement::obtenirEvenementsTechnicien($idTicket, $apres)->fetchAll();
@@ -162,8 +162,12 @@ function Evenemnet(){
     header('Content-Type: text/html; charset=utf-8');
 
     foreach ($evenements as $m) {
-
-        $estPrive = isset($m['is_private']) && (int) $m['is_private'] === 1;
+        $estPrive = false;
+        if (isset($m['is_private'])) {
+            if ((int) $m['is_private'] === 1) {
+                $estPrive = true;
+            }
+        }
 
         // Récupérer les pièces jointes de cet événement
         $piecesJointes = ModeleFicher::obtenirPiecesJointes(

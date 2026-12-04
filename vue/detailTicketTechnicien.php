@@ -165,18 +165,20 @@ ob_start();
 
                 <h5 class="fw-bold mb-4">Gestion du ticket</h5>
 
-                <form action="#" method="post">
+                <form action="index.php?action=changerStatut&id=<?= (int) $ticket['id_ticket'] ?>" method="post">
 
                     <label for="statut" class="form-label fw-semibold">
                         Modifier le statut
                     </label>
 
+                   <?php $statuts = ['Nouveau', 'Assigné', 'En cours', 'En attente', 'Résolu', 'Annulé']; ?>
+
                     <select class="form-select mb-3" id="statut" name="statut" required>
-                        <option value="ouvert">Nouveau</option>
-                        <option value="encours" selected>En cours</option>
-                        <option value="ferme">Fermé</option>
-                        <option value="ferme">En attente</option>
-                        <option value="ferme">Assigné</option>
+                        <?php foreach ($statuts as $s): ?>
+                            <option value="<?= $s ?>" <?= $ticket['statut_detail'] === $s ? 'selected' : '' ?>>
+                                <?= $s ?>
+                            </option>
+                        <?php endforeach; ?>
                     </select>
 
                     <button type="submit" class="btn btn-primary w-100">

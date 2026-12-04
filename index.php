@@ -82,6 +82,12 @@ try{
         case 'evenement':
             Evenemnet();
             break;
+        case 'changerStatut':
+            changerStatut();
+            break;
+        case 'ajouterNouveauTicket':
+            ajouterTicket();
+            break;
 
         default:
             throw new Exception('404 : Action non supportée');

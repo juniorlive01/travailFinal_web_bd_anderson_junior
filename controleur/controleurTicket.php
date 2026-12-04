@@ -3,19 +3,47 @@
  require_once 'modele/modeleUtilisateur.php';
  require_once 'modele/modeleEvenement.php';
 
+
 function afficherPageNouveauTicket()
 {
-     if (!isset($_SESSION['utilisateur'])) {
+    exigerConnexion('Utilisateur');
+    if (!isset($_SESSION['utilisateur'])) {
         header('Location: index.php?action=afficherPageConnexion');
         exit;
     }
 
+    $categories = ModeleTicket::obtenirToutesLesCategories()->fetchAll();
+    $priorites  = ModeleTicket::obtenirToutesLesPriorites()->fetchAll();
+
     require 'vue/nouveauTicket.php';
+}
+
+function ajouterTicket(){
+    if (!isset($_SESSION['utilisateur'])) {
+        header('Location: index.php?action=afficherPageConnexion');
+        exit;
+    }
+
+    $idUtilisateur = $_SESSION['utilisateur']['idUtilisateur'];
+    $titre = $_POST['sujet'];
+    $description = $_POST['description'];
+    $idCategorie = $_POST['categorie'];
+    $idPriorite = $_POST['priorite'];
+
+    $ticketAjouter = ModeleTicket::ajouterTicket($idUtilisateur, $titre, $description, $idCategorie, $idPriorite);
+    if (!$ticketAjouter) {
+        throw new Exception('Ajout impossible.');
+    }
+
+    header('Location: index.php?action=afficherPageMesTickets');
+    exit;
+
 }
 
 
 function afficherPageMesTickets()
 {
+    exigerConnexion('Utilisateur');
      // Vérifier si l'utilisateur est connecté
     if (!isset($_SESSION['utilisateur'])) {
         // Rediriger vers la page de connexion si l'utilisateur n'est pas connecté
@@ -69,6 +97,7 @@ require 'vue/detailTicket.php';
 
 function afficherPageTousLesTickets()
 {
+     exigerConnexion('Technicien');
      if (!isset($_SESSION['utilisateur'])) {
         header('Location: index.php?action=afficherPageConnexion');
         exit;
@@ -106,6 +135,8 @@ function afficherPageTousLesTickets()
 }
 
 function afficherPageMiseAJour(){
+    exigerConnexion('Utilisateur');
+
     if (!isset($_SESSION['utilisateur'])) {
         // Rediriger vers la page de connexion si l'utilisateur n'est pas connecté
         header('Location: index.php?action=afficherPageConnexion');
@@ -178,6 +209,24 @@ function mettreAJourTicket()
     }
 
     header('Location: index.php?action=afficherPageMesTickets');
+    exit;
+}
+
+function changerStatut() {
+    exigerConnexion('Technicien');
+
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        header('Location: index.php?action=afficherPageTousLesTickets');
+        exit;
+    }
+
+    $idTicket     = (int) ($_GET['id'] ?? 0);
+    $statut       = $_POST['statut'] ?? '';
+    $idTechnicien = $_SESSION['utilisateur']['idUtilisateur'];
+
+    ModeleTicket::changerStatutTicket($idTicket, $idTechnicien, $statut);
+
+    header("Location: index.php?action=afficherPageDetailTicketTechnicien&id=$idTicket");
     exit;
 }
 

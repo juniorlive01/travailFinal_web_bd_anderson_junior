@@ -10,13 +10,18 @@ function dernierIdDans(conteneur) {
         return 0;
     }
 
-    return parseInt(blocs[blocs.length - 1].dataset.id, 10);
+    const positionDernier = blocs.length - 1;
+    const dernierBloc     = blocs[positionDernier];
+    const texteId         = dernierBloc.dataset.id;
+    const nombreId        = parseInt(texteId, 10);
+    return nombreId;
+
 }
 
 function chargerNouveautes(conteneur, type) {
     const apres = dernierIdDans(conteneur);
 
-    return fetch('index.php?action=evenement&id=' + idTicket + '&type=' + type + '&apres=' + apres)
+    requeteFetch =  fetch(`index.php?action=evenement&id=${idTicket}&type=${type}&apres=${apres}`)
         .then(function (reponse) {
             if (!reponse.ok) {
                 throw new Error('Réponse invalide');
@@ -32,6 +37,7 @@ function chargerNouveautes(conteneur, type) {
                 conteneur.insertAdjacentHTML('beforeend', html);
             }
         });
+        return requeteFetch;
 }
 
 function verifierNouveautes() {
