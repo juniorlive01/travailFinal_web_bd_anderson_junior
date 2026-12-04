@@ -1,3 +1,4 @@
+
 <?php
 
 require_once 'bd.php';
@@ -24,7 +25,6 @@ class ModeleFicher
             'image/jpeg' => 'jpg',
             'image/png' => 'png',
             'application/pdf' => 'pdf',
-            // 'application/msword' => 'doc',
             'application/vnd.openxmlformats-officedocument.wordprocessingml.document' => 'docx'
         ];
 
@@ -72,87 +72,81 @@ class ModeleFicher
 6 rows in set (0.008 sec)
 
 MariaDB [ticket_manager]> */
-    public static function ajouterPieceJointe(
-    array $fichier,
-    int $idTicket,
-    int $idUtilisateur,
-    int $idEvenement
-): bool {
+  public static function ajouterPieceJointe(
+        array $fichier,
+        int $idTicket,
+        int $idUtilisateur,
+        int $idEvenement
+    ): bool {
+        $connexion = BD::ObtenirConnexion();
 
-    $connexion = BD::ObtenirConnexion();
+        $req = $connexion->prepare(
+            "INSERT INTO attachment
+            (file_name, size_bytes, file_path, id_event, id_ticket, id_user, id_mime_type)
+            SELECT
+                :nom,
+                :taille,
+                :chemin,
+                :idEvenement,
+                :idTicket,
+                :idUtilisateur,
+                id_mime_type
+            FROM mime_type
+            WHERE type_name = :mime"
+        );
 
-    $req = $connexion->prepare(
-        "INSERT INTO attachment
-        (file_name, size_bytes, file_path, id_event, id_ticket, id_user, id_mime_type)
-        SELECT
-            :nom,
-            :taille,
-            :chemin,
-            :idEvenement,
-            :idTicket,
-            :idUtilisateur,
-            id_mime_type
-        FROM mime_type
-        WHERE type_name = :mime"
-    );
+        $req->bindValue(':nom', $fichier['nom']);
+        $req->bindValue(':taille', $fichier['taille'], PDO::PARAM_INT);
+        $req->bindValue(':chemin', $fichier['chemin']);
+        $req->bindValue(':idEvenement', $idEvenement, PDO::PARAM_INT);
+        $req->bindValue(':idTicket', $idTicket, PDO::PARAM_INT);
+        $req->bindValue(':idUtilisateur', $idUtilisateur, PDO::PARAM_INT);
+        $req->bindValue(':mime', $fichier['mime']);
 
-    $req->bindValue(':nom', $fichier['nom']);
-    $req->bindValue(':taille', $fichier['taille'], PDO::PARAM_INT);
-    $req->bindValue(':chemin', $fichier['chemin']);
-    $req->bindValue(':idEvenement', $idEvenement, PDO::PARAM_INT);
-    $req->bindValue(':idTicket', $idTicket, PDO::PARAM_INT);
-    $req->bindValue(':idUtilisateur', $idUtilisateur, PDO::PARAM_INT);
-    $req->bindValue(':mime', $fichier['mime']);
+        $req->execute();
 
-    $req->execute();
+        return $req->rowCount() === 1;
+    }
 
-    return $req->rowCount() === 1;
-}
+    public static function obtenirPiecesJointes(int $idEvenement)
+    {
+        $connexion = BD::ObtenirConnexion();
 
+        $req = $connexion->prepare(
+            "SELECT id_attachment, file_name, size_bytes, file_path
+            FROM attachment
+            WHERE id_event = :idEvenement"
+        );
 
-public static function obtenirPiecesJointes(int $idEvenement)
-{
-    $connexion = BD::ObtenirConnexion();
+        $req->bindParam(':idEvenement', $idEvenement, PDO::PARAM_INT);
+        $req->execute();
 
-    $req = $connexion->prepare(
-        "SELECT id_attachment, file_name, size_bytes, file_path
-         FROM attachment
-         WHERE id_event = :idEvenement"
-    );
+        return $req->fetchAll(PDO::FETCH_ASSOC);
+    }
 
-    $req->bindParam(':idEvenement', $idEvenement, PDO::PARAM_INT);
+    public static function obtenirPieceJointePourTelechargement(int $idAttachment)
+    {
+        $connexion = BD::ObtenirConnexion();
 
-    $req->execute();
+        $req = $connexion->prepare(
+            "SELECT
+                a.id_attachment,
+                a.file_name,
+                a.file_path,
+                a.size_bytes,
+                a.id_ticket,
+                a.id_event,
+                e.is_private,
+                t.id_user AS id_proprietaire
+            FROM attachment a
+            JOIN ticket t ON t.id_ticket = a.id_ticket
+            LEFT JOIN event e ON e.id_event = a.id_event
+            WHERE a.id_attachment = :idAttachment"
+        );
 
-    return $req->fetchAll(PDO::FETCH_ASSOC);
-}
+        $req->bindParam(':idAttachment', $idAttachment, PDO::PARAM_INT);
+        $req->execute();
 
-
-
-public static function obtenirPieceJointePourTelechargement(int $idAttachment)
-{
-    $connexion = BD::ObtenirConnexion();
-
-    $req = $connexion->prepare(
-        "SELECT
-            a.id_attachment,
-            a.file_name,
-            a.file_path,
-            a.size_bytes,
-            a.id_ticket,
-            a.id_event,
-            e.is_private,
-            t.id_user AS id_proprietaire
-         FROM attachment a
-         JOIN ticket t ON t.id_ticket = a.id_ticket
-         LEFT JOIN event e ON e.id_event = a.id_event
-         WHERE a.id_attachment = :idAttachment"
-    );
-
-    $req->bindParam(':idAttachment', $idAttachment, PDO::PARAM_INT);
-    $req->execute();
-
-    return $req->fetch(PDO::FETCH_ASSOC);
-}
-
+        return $req->fetch(PDO::FETCH_ASSOC);
+    }
 }
