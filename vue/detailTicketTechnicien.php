@@ -65,7 +65,7 @@ ob_start();
                 <hr class="my-4">
 
                 <!-- Réponse publique -->
-                <form action="index.php?action=envoyerEvenement" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+                <form action="index.php?action=envoyerEvenement&id_ticket=<?= (int) $ticket['id_ticket'] ?>&prive=0" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
                     <input type="hidden" name="id_ticket" value="<?= (int) $ticket['id_ticket'] ?>">
                     <input type="hidden" name="prive" value="0">
 
@@ -131,7 +131,7 @@ ob_start();
 
                 </div>
 
-                <form action="index.php?action=envoyerEvenement" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+                <form action="index.php?action=envoyerEvenement&id_ticket=<?= (int) $ticket['id_ticket'] ?>&prive=1" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
                     <input type="hidden" name="id_ticket" value="<?= (int) $ticket['id_ticket'] ?>">
                     <input type="hidden" name="prive" value="1">
                     

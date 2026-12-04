@@ -68,7 +68,7 @@ function afficherPageMesTickets()
 }
 
 function afficherPageDetailTicket() {
-    exigerConnexion('Utilisateur');
+    //exigerConnexion('Utilisateur');
 
     $idTicket      = (int) ($_GET['id'] ?? 0);
     $idUtilisateur = $_SESSION['utilisateur']['idUtilisateur'];

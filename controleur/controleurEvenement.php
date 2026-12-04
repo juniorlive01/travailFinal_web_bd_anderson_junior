@@ -6,7 +6,7 @@
 
 function envoyerEvenement() {
 
-    exigerConnexion();
+    exigerConnexion('Technicien');
 
     $estTechnicien = ($_SESSION['utilisateur']['role'] === 'Technicien');
 
