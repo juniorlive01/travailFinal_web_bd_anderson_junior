@@ -92,11 +92,8 @@ ob_start();
 
                 <h5 class="fw-bold mb-3">Envoyer un message</h5>
 
-                <form action="index.php?action=envoyerEvenement" method="post"
+                <form action="index.php?action=envoyerEvenement&id_ticket=<?= (int) $ticket['id_ticket'] ?>&prive=0" method="post"
                       class="needs-validation" novalidate enctype="multipart/form-data">
-
-                    <input type="hidden" name="id_ticket" value="<?= (int) $ticket['id_ticket'] ?>">
-                    <input type="hidden" name="prive" value="0">
 
                     <textarea class="form-control mb-3"
                               name="reponse"

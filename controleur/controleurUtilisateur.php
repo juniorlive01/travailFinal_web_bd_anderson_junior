@@ -12,13 +12,28 @@ function afficherPageInscription()
     require 'vue/inscription.php';
 }
 
+function exigerConnexion(?string $role = null) {
+    if (!isset($_SESSION['utilisateur'])) {
+        header('Location: index.php?action=afficherPageConnexion');
+        exit;
+    }
+
+    if ($role !== null && $_SESSION['utilisateur']['role'] !== $role) {
+        http_response_code(403);
+        exit('Accès refusé');
+    }
+}
+
 function afficherPageAccueilEmploye(){
+    exigerConnexion('Utilisateur');
     $mesTickets = ModeleTicket::obtenirTicketsUtilisateur($_SESSION['utilisateur']['idUtilisateur'])->fetchAll();
     require 'vue/accueilEmploye.php';
 }
 
+
 function afficherPageAccueilTechnicien()
 {
+    exigerConnexion('Technicien');
     $tickets = modeleTicket::obtenirTousLesTickets()->fetchAll();
 
     // pour les statistiques les statistiques
@@ -164,9 +179,11 @@ function Connecter()
 
     if ($utilisateur['role_name'] === 'Technicien') 
         {
+            sleep(2);
         header('Location: index.php?action=afficherPageAccueilTechnicien');
     } else 
     {
+        sleep(2);
         header('Location: index.php?action=afficherPageMesTickets');
     }
     exit;

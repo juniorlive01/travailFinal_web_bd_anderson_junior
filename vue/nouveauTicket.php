@@ -1,6 +1,10 @@
 
 <?php
-
+/** @var array $categories */
+assert(isset($categories));
+assert(is_array($categories));
+assert(isset($priorites));
+assert(is_array($priorites));
 $titreOnglet = 'Nouveau ticket';
 $afficherMenu = true;
 
@@ -30,7 +34,7 @@ ob_start();
             <div class="ticket-form-card">
 
                 <form method="post"
-                      action="#"
+                      action="index.php?action=ajouterNouveauTicket"
                       enctype="multipart/form-data">
 
                   
@@ -58,18 +62,13 @@ ob_start();
                                 Catégorie
                             </label>
 
-                            <select class="form-select"
-                                    id="categorie"
-                                    name="categorie"
-                                    required>
-
+                            <select class="form-select" id="categorie" name="categorie" required>
                                 <option value="">Choisir une catégorie</option>
-                                <option value="materiel">Matériel</option>
-                                <option value="logiciel">Logiciel</option>
-                                <option value="reseau">Réseau</option>
-                                <option value="compte">Compte utilisateur</option>
-                                <option value="autre">Autre</option>
-
+                                <?php foreach ($categories as $categorie): ?>
+                                    <option value="<?= (int) $categorie['id_category'] ?>">
+                                        <?= htmlspecialchars($categorie['category_name']) ?>
+                                    </option>
+                                <?php endforeach; ?>
                             </select>
 
                         </div>
@@ -80,17 +79,13 @@ ob_start();
                                 Priorité
                             </label>
 
-                            <select class="form-select"
-                                    id="priorite"
-                                    name="priorite"
-                                    required>
-
+                            <select class="form-select" id="priorite" name="priorite" required>
                                 <option value="">Choisir une priorité</option>
-                                <option value="faible">Faible</option>
-                                <option value="normale">Normale</option>
-                                <option value="elevee">Élevée</option>
-                                <option value="urgente">Urgente</option>
-
+                                <?php foreach ($priorites as $priorite): ?>
+                                    <option value="<?= (int) $priorite['id_priority'] ?>">
+                                        <?= htmlspecialchars($priorite['level_name']) ?>
+                                    </option>
+                                <?php endforeach; ?>
                             </select>
 
                         </div>
