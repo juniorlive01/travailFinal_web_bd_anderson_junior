@@ -118,7 +118,7 @@ ob_start();
 
             <div class="d-flex flex-wrap gap-2">
 
-                <div class="input-group ticket-search">
+                <!-- <div class="input-group ticket-search">
                     <span class="input-group-text bg-white">
                         <i class="bi bi-search"></i>
                     </span>
@@ -126,7 +126,7 @@ ob_start();
                     <input type="text"
                            class="form-control"
                            placeholder="Rechercher...">
-                </div>
+                </div> -->
 
                 <select class="form-select ticket-filter">
                     <option value="">Tous les statuts</option>
@@ -206,12 +206,7 @@ ob_start();
         </div>
 
         <!-- Pagination visuelle -->
-        <div class="d-flex justify-content-between align-items-center mt-3">
-
-            <small class="text-secondary">
-                Affichage de 1 à 4 sur 23 tickets
-            </small>
-
+        <!-- <div class="d-flex justify-content-between align-items-center mt-3">
             <div class="btn-group">
 
                 <button class="btn btn-light border" disabled>
@@ -230,7 +225,7 @@ ob_start();
 
             </div>
 
-        </div>
+        </div> -->
 
     </div>
 
