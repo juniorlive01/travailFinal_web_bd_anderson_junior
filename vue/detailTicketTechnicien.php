@@ -49,9 +49,8 @@ ob_start();
                     <h5 class="fw-bold mb-0">Conversation avec le client</h5>
                     <span class="text-secondary small">2 messages</span>
                 </div>
-
+<!-- changer les variables $m et $n vue quon veut savoir si les tableau sont vides -->
                 <div id="conversation" data-id-ticket="<?= (int) $ticket['id_ticket'] ?>">
-
                     <?php if (empty($m)): ?>
                         <p class="text-secondary">Aucun message pour le moment.</p>
                     <?php endif; ?>
@@ -66,6 +65,8 @@ ob_start();
 
                 <!-- Réponse publique -->
                 <form action="index.php?action=envoyerEvenement&id_ticket = <?= (int) $ticket['id_ticket'] ?>" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+                    <input type="hidden" name="id_ticket" value="<?= (int) $ticket['id_ticket'] ?>">
+                    <input type="hidden" name="prive" value="0">
 
                     <label for="reponse" class="form-label fw-semibold">
                         Répondre au client
