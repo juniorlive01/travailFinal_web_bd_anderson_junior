@@ -54,10 +54,18 @@ function afficherPageDetailTicket() {
         exit;
     }
 
-    $messages = ModeleEvenement::obtenirEvenementsUtilisateur($idTicket, $idUtilisateur)->fetchAll();
+   $messages = ModeleEvenement::obtenirEvenementsUtilisateur($idTicket, $idUtilisateur)->fetchAll();
 
-    require 'vue/detailTicket.php';
+// Récupérer les pièces jointes de chaque message
+foreach ($messages as $i => $message) {
+    $messages[$i]['piecesJointes'] =
+        ModeleFicher::obtenirPiecesJointes((int) $message['id_event']);
 }
+
+require 'vue/detailTicket.php';
+}
+
+
 
 function afficherPageTousLesTickets()
 {
@@ -127,17 +135,25 @@ function afficherPageDetailTicketTechnicien()
         require 'vue/erreur.php';
         exit;
     }
-    $evenements = ModeleEvenement::obtenirEvenementsTechnicien($idTicket)->fetchAll();
-    $messages = [];
-    $notes    = [];
 
-    foreach ($evenements as $evenement) {
-        if ($evenement['is_private'] == 0) {
-            $messages[] = $evenement;
-        } else {
-            $notes[] = $evenement;
-        }
+    $evenements = ModeleEvenement::obtenirEvenementsTechnicien($idTicket)->fetchAll();
+
+$messages = [];
+$notes = [];
+
+foreach ($evenements as $evenement) {
+
+    // Récupérer les pièces jointes de l'événement
+    $evenement['piecesJointes'] =
+        ModeleFicher::obtenirPiecesJointes((int) $evenement['id_event']);
+
+    if ((int) $evenement['is_private'] === 0) {
+        $messages[] = $evenement;
+    } else {
+        $notes[] = $evenement;
     }
+}
+
 
     //id du dernier evenement
     $dernierId = $evenements ? (int) end($evenements)['id_event'] : 0;

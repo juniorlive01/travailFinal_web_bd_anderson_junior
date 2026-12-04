@@ -51,20 +51,21 @@ ob_start();
                 </div>
 <!-- changer les variables $m et $n vue quon veut savoir si les tableau sont vides -->
                 <div id="conversation" data-id-ticket="<?= (int) $ticket['id_ticket'] ?>">
-                    <?php if (empty($m)): ?>
+                    <?php if (empty($messages)): ?>
                         <p class="text-secondary">Aucun message pour le moment.</p>
                     <?php endif; ?>
 
                     <?php foreach ($messages as $m): ?>
-                        <?php require 'vue/messagePublic.php' ?>
-                    <?php endforeach; ?>
+    <?php $piecesJointes = $m['piecesJointes'] ?? []; ?>
+    <?php require 'vue/messagePublic.php'; ?>
+<?php endforeach; ?>
 
                 </div>
 
                 <hr class="my-4">
 
                 <!-- Réponse publique -->
-                <form action="index.php?action=envoyerEvenement&id_ticket = <?= (int) $ticket['id_ticket'] ?>" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+                <form action="index.php?action=envoyerEvenement" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
                     <input type="hidden" name="id_ticket" value="<?= (int) $ticket['id_ticket'] ?>">
                     <input type="hidden" name="prive" value="0">
 
@@ -119,17 +120,21 @@ ob_start();
 
                 <div id="notes-privees">
 
-                    <?php if (empty($n)): ?>
+                    <?php if (empty($notes)): ?>
                         <p class="text-secondary small">Aucune note privée.</p>
                     <?php endif; ?>
 
                     <?php foreach ($notes as $n): ?>
-                        <?php require 'vue/messagePrive.php' ?>
-                    <?php endforeach; ?>
+    <?php $piecesJointes = $n['piecesJointes'] ?? []; ?>
+    <?php require 'vue/messagePrive.php'; ?>
+<?php endforeach; ?>
 
                 </div>
 
-                <form action="index.php?action=envoyerEvenement&id_ticket = <?= (int) $ticket['id_ticket'] ?>" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+                <form action="index.php?action=envoyerEvenement" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+                    <input type="hidden" name="id_ticket" value="<?= (int) $ticket['id_ticket'] ?>">
+                    <input type="hidden" name="prive" value="1">
+                    
                     <label for="notePrivee" class="form-label fw-semibold">
                         Ajouter une note privée
                     </label>

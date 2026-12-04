@@ -78,8 +78,9 @@ ob_start();
                     <?php endif; ?>
 
                     <?php foreach ($messages as $m): ?>
-                        <?php require 'vue/messagePublic.php'; ?>
-                    <?php endforeach; ?>
+    <?php $piecesJointes = $m['piecesJointes'] ?? []; ?>
+    <?php require 'vue/messagePublic.php'; ?>
+<?php endforeach; ?>
 
                 </div>
 

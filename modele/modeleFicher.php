@@ -24,7 +24,7 @@ class ModeleFicher
             'image/jpeg' => 'jpg',
             'image/png' => 'png',
             'application/pdf' => 'pdf',
-            'application/msword' => 'doc',
+            // 'application/msword' => 'doc',
             'application/vnd.openxmlformats-officedocument.wordprocessingml.document' => 'docx'
         ];
 
@@ -108,4 +108,51 @@ MariaDB [ticket_manager]> */
 
     return $req->rowCount() === 1;
 }
+
+
+public static function obtenirPiecesJointes(int $idEvenement)
+{
+    $connexion = BD::ObtenirConnexion();
+
+    $req = $connexion->prepare(
+        "SELECT id_attachment, file_name, size_bytes, file_path
+         FROM attachment
+         WHERE id_event = :idEvenement"
+    );
+
+    $req->bindParam(':idEvenement', $idEvenement, PDO::PARAM_INT);
+
+    $req->execute();
+
+    return $req->fetchAll(PDO::FETCH_ASSOC);
+}
+
+
+
+public static function obtenirPieceJointePourTelechargement(int $idAttachment)
+{
+    $connexion = BD::ObtenirConnexion();
+
+    $req = $connexion->prepare(
+        "SELECT
+            a.id_attachment,
+            a.file_name,
+            a.file_path,
+            a.size_bytes,
+            a.id_ticket,
+            a.id_event,
+            e.is_private,
+            t.id_user AS id_proprietaire
+         FROM attachment a
+         JOIN ticket t ON t.id_ticket = a.id_ticket
+         LEFT JOIN event e ON e.id_event = a.id_event
+         WHERE a.id_attachment = :idAttachment"
+    );
+
+    $req->bindParam(':idAttachment', $idAttachment, PDO::PARAM_INT);
+    $req->execute();
+
+    return $req->fetch(PDO::FETCH_ASSOC);
+}
+
 }
