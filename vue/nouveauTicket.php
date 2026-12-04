@@ -136,7 +136,7 @@ ob_start();
                
                     <div class="d-flex justify-content-end gap-2">
 
-                        <a href="index.php?action=afficherPageAccueilEmploye"
+                        <a href="index.php?action=afficherPageMesTickets"
                            class="btn btn-light border">
                             Annuler
                         </a>
