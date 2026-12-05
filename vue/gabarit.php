@@ -17,58 +17,46 @@ $afficherMenu = $afficherMenu ?? false;
 <html lang="fr">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 
+    <link href="public/css/style.css" rel="stylesheet">
 
-   <link href="public/css/style.css" rel="stylesheet">
-
-    <title><?= htmlspecialchars($titreOnglet, ENT_QUOTES, 'UTF-8') ?> | Support Desk</title>
-
+    <title><?php echo htmlspecialchars($titreOnglet, ENT_QUOTES, 'UTF-8') ?> | Support Desk</title>
 </head>
 
 <body class="min-vh-100 d-flex flex-column">
-
     <!--pour afficher le menu en fonction du user(client ou TI)-->
     <?php if ($afficherMenu): ?>
-    <header class="sticky-top">
-        <?php
-        if (isset($espaceTechnicien) && $espaceTechnicien === true) {
-            require_once 'vue/menuTechnicien.php';
-        } else {
-            require_once 'vue/menu.php';
-        }
-        ?>
-    </header>
+        <header class="sticky-top">
+            <?php
+            if (isset($espaceTechnicien) && $espaceTechnicien === true) {
+                require_once 'vue/menuTechnicien.php';
+            } else {
+                require_once 'vue/menu.php';
+            }
+            ?>
+        </header>
     <?php endif; ?>
 
     <main class="flex-fill">
-
-        <?= $contenu ?>
-
+        <?php echo $contenu ?>
     </main>
-    
-    <footer class="text-center py-3 border-top bg-white">
 
+    <footer class="text-center py-3 border-top bg-white">
         <p class="mb-0 text-secondary">
-            &copy; <?= date('Y') ?> Support Desk - Tous droits réservés
+            &copy; <?php echo date('Y') ?> Support Desk - Tous droits réservés
         </p>
     </footer>
-    
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-
     <!-- <script src="js/bootstrap.js"></script> -->
     <script src="public/js/validation.js"></script>
-
 </body>
 
 </html>
-

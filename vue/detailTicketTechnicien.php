@@ -17,8 +17,6 @@ ob_start();
 ?>
 
 <div class="container py-5">
-
-
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
         <div>
             <a href="index.php?action=afficherPageTousLesTickets"
@@ -28,8 +26,8 @@ ob_start();
 
             <h2 class="fw-bold mt-3 mb-1">Problème de connexion Wi-Fi</h2>
             <p class="text-secondary mb-0">
-                <strong>Ticket #TK-<?= (int) $ticket['id_ticket'] ?></strong>
-                <strong>soumis par : <?= htmlspecialchars($ticket['first_name'] . ' ' . $ticket['last_name']) ?></strong>
+                <strong>Ticket #TK-<?php echo (int) $ticket['id_ticket'] ?></strong>
+                <strong>soumis par : <?php echo htmlspecialchars($ticket['first_name'] . ' ' . $ticket['last_name']) ?></strong>
             </p>
         </div>
 
@@ -39,34 +37,32 @@ ob_start();
     </div>
 
     <div class="row g-4">
-
         <!-- Conversation publique -->
         <div class="col-lg-8">
-
             <div class="ticket-conversation mb-4">
-
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <h5 class="fw-bold mb-0">Conversation avec le client</h5>
                     <span class="text-secondary small">2 messages</span>
                 </div>
-<!-- changer les variables $m et $n vue quon veut savoir si les tableau sont vides -->
-                <div id="conversation" data-id-ticket="<?= (int) $ticket['id_ticket'] ?>">
+                <!-- changer les variables $m et $n vue quon veut savoir si les tableau sont vides -->
+                <div id="conversation" data-id-ticket="<?php echo (int) $ticket['id_ticket'] ?>">
+
                     <?php if (empty($messages)): ?>
                         <p class="text-secondary">Aucun message pour le moment.</p>
                     <?php endif; ?>
 
                     <?php foreach ($messages as $m): ?>
-    <?php $piecesJointes = $m['piecesJointes'] ?? []; ?>
-    <?php require 'vue/messagePublic.php'; ?>
-<?php endforeach; ?>
+                        <?php $piecesJointes = $m['piecesJointes'] ?? []; ?>
+                        <?php require 'vue/messagePublic.php'; ?>
+                    <?php endforeach; ?>
 
                 </div>
 
                 <hr class="my-4">
 
                 <!-- Réponse publique -->
-                <form action="index.php?action=envoyerEvenement&id_ticket=<?= (int) $ticket['id_ticket'] ?>&prive=0" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
-                    <input type="hidden" name="id_ticket" value="<?= (int) $ticket['id_ticket'] ?>">
+                <form action="index.php?action=envoyerEvenement&id_ticket=<?php echo (int) $ticket['id_ticket'] ?>&prive=0" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+                    <input type="hidden" name="id_ticket" value="<?php echo (int) $ticket['id_ticket'] ?>">
                     <input type="hidden" name="prive" value="0">
 
                     <label for="reponse" class="form-label fw-semibold">
@@ -81,7 +77,6 @@ ob_start();
                               placeholder="Écrivez votre réponse..."
                               required></textarea>
                     <div class="mb-4">
-
                         <label for="pieceJointe" class="form-label fw-semibold">
                             Pièce jointe <span class="text-secondary fw-normal">(facultatif)</span>
                         </label>
@@ -91,9 +86,7 @@ ob_start();
                         <div class="form-text">
                             Formats acceptés : JPG, PNG, PDF et DOCX.
                         </div>
-
                     </div>
-                    
 
                     <div class="d-flex justify-content-end">
                         <button type="submit" class="btn btn-primary px-4">
@@ -101,12 +94,10 @@ ob_start();
                         </button>
                     </div>
                 </form>
-
             </div>
 
             <!-- Notes privées -->
             <div class="private-notes-card">
-
                 <div class="d-flex align-items-center gap-2 mb-3">
                     <i class="bi bi-lock-fill text-warning fs-5"></i>
                     <h5 class="fw-bold mb-0">Notes privées</h5>
@@ -119,22 +110,20 @@ ob_start();
                 </p>
 
                 <div id="notes-privees">
-
                     <?php if (empty($notes)): ?>
                         <p class="text-secondary small">Aucune note privée.</p>
                     <?php endif; ?>
 
                     <?php foreach ($notes as $n): ?>
-    <?php $piecesJointes = $n['piecesJointes'] ?? []; ?>
-    <?php require 'vue/messagePrive.php'; ?>
-<?php endforeach; ?>
-
+                        <?php $piecesJointes = $n['piecesJointes'] ?? []; ?>
+                        <?php require 'vue/messagePrive.php'; ?>
+                    <?php endforeach; ?>
                 </div>
 
-                <form action="index.php?action=envoyerEvenement&id_ticket=<?= (int) $ticket['id_ticket'] ?>&prive=1" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
-                    <input type="hidden" name="id_ticket" value="<?= (int) $ticket['id_ticket'] ?>">
+                <form action="index.php?action=envoyerEvenement&id_ticket=<?php echo (int) $ticket['id_ticket'] ?>&prive=1" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+                    <input type="hidden" name="id_ticket" value="<?php echo (int) $ticket['id_ticket'] ?>">
                     <input type="hidden" name="prive" value="1">
-                    
+
                     <label for="notePrivee" class="form-label fw-semibold">
                         Ajouter une note privée
                     </label>
@@ -153,39 +142,35 @@ ob_start();
                         </button>
                     </div>
                 </form>
-
             </div>
-
         </div>
 
         <!-- Gestion du ticket -->
         <div class="col-lg-4">
-
             <div class="ticket-details-card mb-4">
-
                 <h5 class="fw-bold mb-4">Gestion du ticket</h5>
 
-                <form action="index.php?action=changerStatut&id=<?= (int) $ticket['id_ticket'] ?>" method="post">
-
+                <form action="index.php?action=changerStatut&id=<?php echo (int) $ticket['id_ticket'] ?>" method="post">
                     <label for="statut" class="form-label fw-semibold">
                         Modifier le statut
                     </label>
 
-                   <?php $statuts = ['Nouveau', 'Assigné', 'En cours', 'En attente', 'Résolu', 'Annulé']; ?>
+                    <?php $statuts = ['Nouveau', 'Assigné', 'En cours', 'En attente', 'Résolu', 'Annulé']; ?>
 
                     <select class="form-select mb-3" id="statut" name="statut" required>
+
                         <?php foreach ($statuts as $s): ?>
-                            <option value="<?= $s ?>" <?= $ticket['statut_detail'] === $s ? 'selected' : '' ?>>
-                                <?= $s ?>
+                            <option value="<?php echo $s ?>" <?php echo $ticket['statut_detail'] === $s ? 'selected' : '' ?>>
+                                <?php echo $s ?>
                             </option>
                         <?php endforeach; ?>
+                        
                     </select>
 
                     <button type="submit" class="btn btn-primary w-100">
                         <i class="bi bi-arrow-repeat me-2"></i>
                         Mettre à jour le statut
                     </button>
-
                 </form>
 
                 <hr class="my-4">
@@ -199,30 +184,26 @@ ob_start();
 
                 <div class="detail-row">
                     <span>Employé</span>
-                    <strong><?= htmlspecialchars($ticket['first_name'] . ' ' . $ticket['last_name']) ?></strong>
+                    <strong><?php echo htmlspecialchars($ticket['first_name'] . ' ' . $ticket['last_name']) ?></strong>
                 </div>
 
                 <div class="detail-row">
                     <span>Catégorie</span>
-                    <strong><?= htmlspecialchars($ticket['category_name']) ?></strong>
+                    <strong><?php echo htmlspecialchars($ticket['category_name']) ?></strong>
                 </div>
 
                 <div class="detail-row">
                     <span>Priorité</span>
-                    <strong><?= htmlspecialchars($ticket['priorite']) ?></strong>
+                    <strong><?php echo htmlspecialchars($ticket['priorite']) ?></strong>
                 </div>
 
                 <div class="detail-row">
                     <span>Date de création</span>
-                    <strong><?= date('d/m/Y H:i', strtotime($ticket['creation_date'])) ?></strong>
+                    <strong><?php echo date('d/m/Y H:i', strtotime($ticket['creation_date'])) ?></strong>
                 </div>
-
             </div>
-
         </div>
-
     </div>
-
 </div>
 <script src="public/js/messagerie.js"></script>
 

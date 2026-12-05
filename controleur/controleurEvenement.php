@@ -133,17 +133,21 @@ function envoyerEvenement() {
 
 
 function Evenemnet(){
+
+    //verifie une session d'utilisateur
     if (!isset($_SESSION['utilisateur'])) {
         http_response_code(401);
         exit;
     }
 
+    //récupere les données passées en paramètre dans la requete fetch du fichier .js
     $idTicket      = (int) ($_GET['id'] ?? 0);
     $apres         = (int) ($_GET['apres'] ?? 0);
     $role          = $_SESSION['utilisateur']['role'];
     $idUtilisateur = $_SESSION['utilisateur']['idUtilisateur'];
     $typeDemande = 'messages';
 
+    //vérifie si c'est une note privé ou un message public et appelle le bon évenement dans le modele.
     if (isset($_GET['type'])) {
         $typeDemande = $_GET['type'];
     }
@@ -159,17 +163,19 @@ function Evenemnet(){
         $evenements = ModeleEvenement::obtenirEvenementsUtilisateur($idTicket, $idUtilisateur, $apres)->fetchAll();
     }
 
+    //s'assure que le code retourné est bien du html.
     header('Content-Type: text/html; charset=utf-8');
 
     foreach ($evenements as $m) {
         $estPrive = false;
+
         if (isset($m['is_private'])) {
             if ((int) $m['is_private'] === 1) {
                 $estPrive = true;
             }
         }
 
-        // Récupérer les pièces jointes de cet événement
+        // récupérer les pièces jointes de cet événement
         $piecesJointes = ModeleFicher::obtenirPiecesJointes(
             (int) $m['id_event']
         );

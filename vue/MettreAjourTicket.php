@@ -38,7 +38,7 @@ ob_start();
 <div class="container py-5">
     <div class="mb-4">
         <p class="text-secondary small mb-1">MES DEMANDES / MODIFIER LE TICKET</p>
-        <h1 class="fw-bold">Modifier le ticket #<?= (int) $ticket['id_ticket'] ?></h1>
+        <h1 class="fw-bold">Modifier le ticket #<?php echo (int) $ticket['id_ticket'] ?></h1>
 
         <p class="text-secondary">
             Mettez à jour votre demande si la situation a changé.
@@ -53,9 +53,11 @@ ob_start();
 
     <?php if (!empty($erreurs)): ?>
         <div class="alert alert-danger">
+
             <?php foreach ($erreurs as $erreur): ?>
-                <div><?= htmlspecialchars($erreur) ?></div>
+                <div><?php echo htmlspecialchars($erreur) ?></div>
             <?php endforeach; ?>
+
         </div>
     <?php endif; ?>
 
@@ -63,9 +65,9 @@ ob_start();
         <div class="col-lg-8">
             <div class="ticket-form-card">
                 <form method="post" action="index.php?action=mettreAJourTicket">
-                    <input type="hidden" name="idTicket" value="<?= (int) $ticket['id_ticket'] ?>">
+                    <input type="hidden" name="idTicket" value="<?php echo (int) $ticket['id_ticket'] ?>">
 
-                    <fieldset <?= $ticketFerme ? 'disabled' : '' ?>>
+                    <fieldset <?php echo $ticketFerme ? 'disabled' : '' ?>>
                         <div class="mb-4">
                             <label for="sujet" class="form-label fw-semibold">
                                 Sujet du problème
@@ -76,28 +78,25 @@ ob_start();
                                    id="sujet"
                                    name="sujet"
                                    maxlength="150"
-                                   value="<?= htmlspecialchars($ticket['title']) ?>"
+                                   value="<?php echo htmlspecialchars($ticket['title']) ?>"
                                    required>
-
                         </div>
 
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
                                 <label for="categorie" class="form-label fw-semibold">Catégorie</label>
 
-                               <input type="text" class="form-control"
-                                value ="<?php echo htmlspecialchars($ticket['category_name']) ?>" disabled>
+                                <input type="text" class="form-control"
+                                       value ="<?php echo htmlspecialchars($ticket['category_name']) ?>" disabled>
                                 <div class="form-text">
                                     La catégorie ne peut pas être modifiée. Créez un nouveau ticket si le problème a changé.
                                 </div>
-
                             </div>
 
                             <div class="col-md-6">
-
                                 <label for="priorite" class="form-label fw-semibold">Priorité</label>
                                 <label class="form-label fw-semibold">Priorité</label>
-                                <input type="text" class="form-control" value="<?= htmlspecialchars($ticket['priorite']) ?>" disabled>
+                                <input type="text" class="form-control" value="<?php echo htmlspecialchars($ticket['priorite']) ?>" disabled>
                                 <div class="form-text">
                                     La priorité ne peut pas être modifiée.
                                 </div>
@@ -112,7 +111,7 @@ ob_start();
                                       id="description"
                                       name="description"
                                       rows="6"
-                                      required><?= htmlspecialchars($ticket['description']) ?></textarea>
+                                      required><?php echo htmlspecialchars($ticket['description']) ?></textarea>
 
                             <div class="form-text">
                                 Précisez ce qui a changé depuis votre première demande.
@@ -121,18 +120,15 @@ ob_start();
                     </fieldset>
 
                     <div class="mb-4">
-
                         <span class="form-label fw-semibold d-block">Statut actuel</span>
-                        <span class="badge <?= $classeEtape ?> px-3 py-2"><?= $texteEtape ?></span>
+                        <span class="badge <?php echo $classeEtape ?> px-3 py-2"><?php echo $texteEtape ?></span>
                         <div class="form-text">
                             Le statut est géré par l'équipe technique.
                         </div>
-
                     </div>
                     <hr class="my-4">
 
                     <div class="d-flex justify-content-end gap-2">
-
                         <a href="index.php?action=afficherPageMesTickets"
                            class="btn btn-light border">
                             Annuler
@@ -144,6 +140,7 @@ ob_start();
                                 Enregistrer les modifications
                             </button>
                         <?php endif; ?>
+                        
                     </div>
                 </form>
             </div>

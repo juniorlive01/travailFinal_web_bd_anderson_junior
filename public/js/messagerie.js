@@ -30,6 +30,8 @@ function chargerNouveautes(conteneur, type) {
         })
         .then(function (html) {
             if (html.trim() !== '') {
+
+                //selectionne le paragraph enfant du conteneur.
                 const vide = conteneur.querySelector(':scope > p');
                 if (vide) {
                     vide.remove();
@@ -40,6 +42,7 @@ function chargerNouveautes(conteneur, type) {
         return requeteFetch;
 }
 
+//verifie si il y'a des nouveaux messages
 function verifierNouveautes() {
     if (enCours) {
         return;
@@ -59,4 +62,5 @@ function verifierNouveautes() {
     });
 }
 
+//Éffectue la vérification toute les une seconde.
 setInterval(verifierNouveautes, 1000);

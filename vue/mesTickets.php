@@ -1,6 +1,6 @@
 
 <?php
- /**@var array mesTickets */;
+/**@var array mesTickets */;
 assert(isset($mesTickets));
 assert(is_array($mesTickets));
 assert(isset($totalTickets));
@@ -15,12 +15,10 @@ $afficherMenu = true;
 ob_start();
 
 ?>
-  <!-- on vas doit remplacer tout les données fictives temporaire tels que le No de ticket en des objet dynamiques en JS-->
+<!-- on vas doit remplacer tout les données fictives temporaire tels que le No de ticket en des objet dynamiques en JS-->
 
 <div class="container py-5">
-    
     <div class="welcome-banner mb-4">
-
         <div>
             <span class="small">BESOIN D'ASSISTANCE ?</span>
 
@@ -37,12 +35,9 @@ ob_start();
         </div>
 
         <i class="bi bi-headset banner-icon"></i>
-
     </div>
 
-
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-
         <div>
             <p class="text-secondary small mb-1">ESPACE EMPLOYÉ / MES DEMANDES</p>
 
@@ -58,11 +53,9 @@ ob_start();
             <i class="bi bi-plus-lg me-2"></i>
             Nouveau ticket
         </a>
-
     </div>
 
     <div class="row g-3 mb-4">
-
         <div class="col-md-4">
             <div class="ticket-summary-card">
                 <span>Total des tickets</span>
@@ -83,11 +76,10 @@ ob_start();
                 <h3 class="text-success"><?php echo htmlspecialchars($totalFermes) ?></h3>
             </div>
         </div>
-
     </div>
 
     <!-- Liste des tickets -->
-       <!--                <h3>23</h3>
+    <!--                <h3>23</h3>
             </div>
         </div>
 
@@ -105,10 +97,7 @@ ob_start();
             </div>
         </div>-->
     <div class="my-tickets-card">
-
-       
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-
             <div>
                 <h4 class="fw-bold mb-1">Toutes mes demandes</h4>
                 <!--<p class="text-secondary small mb-0">
@@ -117,7 +106,6 @@ ob_start();
             </div>
 
             <div class="d-flex flex-wrap gap-2">
-
                 <!-- <div class="input-group ticket-search">
                     <span class="input-group-text bg-white">
                         <i class="bi bi-search"></i>
@@ -134,16 +122,11 @@ ob_start();
                     <option value="encours">En cours</option>
                     <option value="ferme">Fermé</option>
                 </select>
-
             </div>
-
         </div>
 
-
         <div class="table-responsive">
-
             <table class="table align-middle">
-
                 <thead>
                     <tr>
                         <th>Référence</th>
@@ -158,6 +141,7 @@ ob_start();
                 </thead>
 
                 <tbody>
+
                     <?php foreach ($mesTickets as $ticket): ?>
                         <?php
                         //boucle pour appliquer le style dependament du sstatut du ticket
@@ -170,39 +154,37 @@ ob_start();
 
                         //boucle pour appliquer le style dependament de la priorite du ticket choisie
                         $stylePriorite = [
-                        'Urgente' => 'priority-urgent',
-                        'Élevée'  => 'priority-high',
-                        'Normale' => 'priority-normal',
-                        'Faible'  => 'priority-low',
+                            'Urgente' => 'priority-urgent',
+                            'Élevée'  => 'priority-high',
+                            'Normale' => 'priority-normal',
+                            'Faible'  => 'priority-low',
                         ];
                         $classePriorite = $stylePriorite[$ticket['priorite']] ?? 'priority-normal';
                         ?>
-                        
-                    <tr>
-                        <td class="fw-semibold">#TK-<?php echo $ticket['id_ticket']; ?></td>
-                        <td><?php echo htmlspecialchars($ticket['title']) ?></td>
-                        <td><?php echo htmlspecialchars($ticket['category_name']) ?></td>
-                        <td><?php echo date('d/m/Y', strtotime($ticket['creation_date'])) ?></td>
-                        <td><span class="<?= $classePriorite ?>"><?= htmlspecialchars($ticket['priorite']) ?></span></td>
-                        <td><span class="badge <?= $classeEtape ?>"><?= $texteEtape ?></span></td>
-                        <td>
-                            <a href="index.php?action=afficherPageMiseAJour&id=<?= (int) $ticket['id_ticket'] ?>" class="ticket-action">
-                                <i class="bi bi-arrow-up-right"></i>
-                            </a>
-                        </td>
-                        <td class="fw-semibold">
-                            <a href="index.php?action=afficherPageDetailTicket&id=<?= (int) $ticket['id_ticket'] ?>"
-                            class="text-decoration-none">
-                                #TK-<?= (int) $ticket['id_ticket'] ?>
-                            </a>
-                        </td>
-                    </tr>
+
+                        <tr>
+                            <td class="fw-semibold">#TK-<?php echo $ticket['id_ticket']; ?></td>
+                            <td><?php echo htmlspecialchars($ticket['title']) ?></td>
+                            <td><?php echo htmlspecialchars($ticket['category_name']) ?></td>
+                            <td><?php echo date('d/m/Y', strtotime($ticket['creation_date'])) ?></td>
+                            <td><span class="<?php echo $classePriorite ?>"><?php echo htmlspecialchars($ticket['priorite']) ?></span></td>
+                            <td><span class="badge <?php echo $classeEtape ?>"><?php echo $texteEtape ?></span></td>
+                            <td>
+                                <a href="index.php?action=afficherPageMiseAJour&id=<?php echo (int) $ticket['id_ticket'] ?>" class="ticket-action">
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </a>
+                            </td>
+                            <td class="fw-semibold">
+                                <a href="index.php?action=afficherPageDetailTicket&id=<?php echo (int) $ticket['id_ticket'] ?>"
+                                   class="text-decoration-none">
+                                    #TK-<?php echo (int) $ticket['id_ticket'] ?>
+                                </a>
+                            </td>
+                        </tr>
                     <?php endforeach; ?>
-
+                    
                 </tbody>
-
             </table>
-
         </div>
 
         <!-- Pagination visuelle -->
@@ -226,9 +208,7 @@ ob_start();
             </div>
 
         </div> -->
-
     </div>
-
 </div>
 
 <?php

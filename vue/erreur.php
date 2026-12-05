@@ -15,7 +15,7 @@ ob_start();
         <h2 class="mt-3">Une erreur est survenue</h2>
 
         <p class="text-secondary">
-            <?= htmlspecialchars($msgErreur ?? 'Une erreur inattendue est survenue.', ENT_QUOTES, 'UTF-8') ?>
+            <?php echo htmlspecialchars($msgErreur ?? 'Une erreur inattendue est survenue.', ENT_QUOTES, 'UTF-8') ?>
             	<!-- pour Empêcher l'injection de code  dans le message. -->
         </p>
 

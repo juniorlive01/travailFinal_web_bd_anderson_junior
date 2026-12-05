@@ -26,7 +26,6 @@ ob_start();
 ?>
 
 <div class="container py-5">
-
     <a href="index.php?action=afficherPageMesTickets"
        class="text-decoration-none text-secondary small">
         <i class="bi bi-arrow-left me-2"></i>Retour à mes tickets
@@ -34,66 +33,58 @@ ob_start();
 
     <!-- Informations du ticket -->
     <div class="ticket-details-card my-4">
-
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <h4 class="fw-bold mb-0"><?= htmlspecialchars($ticket['title']) ?></h4>
-            <span class="badge <?= $classeEtape ?> px-3 py-2"><?= $texteEtape ?></span>
+            <h4 class="fw-bold mb-0"><?php echo htmlspecialchars($ticket['title']) ?></h4>
+            <span class="badge <?php echo $classeEtape ?> px-3 py-2"><?php echo $texteEtape ?></span>
         </div>
 
-        <p class="text-secondary"><?= nl2br(htmlspecialchars($ticket['description'])) ?></p>
+        <p class="text-secondary"><?php echo nl2br(htmlspecialchars($ticket['description'])) ?></p>
 
         <div class="row g-3">
             <div class="col-6 col-md-3">
                 <small class="text-secondary d-block">Référence</small>
-                <strong>#TK-<?= (int) $ticket['id_ticket'] ?></strong>
+                <strong>#TK-<?php echo (int) $ticket['id_ticket'] ?></strong>
             </div>
             <div class="col-6 col-md-3">
                 <small class="text-secondary d-block">Catégorie</small>
-                <strong><?= htmlspecialchars($ticket['category_name']) ?></strong>
+                <strong><?php echo htmlspecialchars($ticket['category_name']) ?></strong>
             </div>
             <div class="col-6 col-md-3">
                 <small class="text-secondary d-block">Priorité</small>
-                <span class="<?= $classePriorite ?>"><?= htmlspecialchars($ticket['priorite']) ?></span>
+                <span class="<?php echo $classePriorite ?>"><?php echo htmlspecialchars($ticket['priorite']) ?></span>
             </div>
             <div class="col-6 col-md-3">
                 <small class="text-secondary d-block">Date de création</small>
-                <strong><?= date('d/m/Y', strtotime($ticket['creation_date'])) ?></strong>
+                <strong><?php echo date('d/m/Y', strtotime($ticket['creation_date'])) ?></strong>
             </div>
         </div>
-
     </div>
 
     <div class="row g-4">
-
         <!-- Conversation (à gauche) -->
         <div class="col-lg-8">
             <div class="ticket-conversation">
-
                 <h5 class="fw-bold mb-4">Conversation</h5>
 
-                <div id="conversation" data-id-ticket="<?= (int) $ticket['id_ticket'] ?>">
-
+                <div id="conversation" data-id-ticket="<?php echo (int) $ticket['id_ticket'] ?>">
                     <?php if (empty($messages)): ?>
                         <p class="text-secondary">Aucun message pour le moment.</p>
                     <?php endif; ?>
 
                     <?php foreach ($messages as $m): ?>
-    <?php $piecesJointes = $m['piecesJointes'] ?? []; ?>
-    <?php require 'vue/messagePublic.php'; ?>
-<?php endforeach; ?>
-
+                        <?php $piecesJointes = $m['piecesJointes'] ?? []; ?>
+                        <?php require 'vue/messagePublic.php'; ?>
+                    <?php endforeach; ?>
                 </div>
-
             </div>
         </div>
 
         <!-- Répondre (à droite) -->
         <div class="col-lg-4">
             <div class="ticket-details-card">
-
                 <h5 class="fw-bold mb-3">Envoyer un message</h5>
 
-                <form action="index.php?action=envoyerEvenement&id_ticket=<?= (int) $ticket['id_ticket'] ?>&prive=0" method="post"
+                <form action="index.php?action=envoyerEvenement&id_ticket=<?php echo (int) $ticket['id_ticket'] ?>&prive=0" method="post"
                       class="needs-validation" novalidate enctype="multipart/form-data">
 
                     <textarea class="form-control mb-3"
@@ -112,14 +103,10 @@ ob_start();
                     <button type="submit" class="btn btn-primary w-100">
                         <i class="bi bi-send me-2"></i>Envoyer
                     </button>
-
                 </form>
-
             </div>
         </div>
-
     </div>
-
 </div>
 
 <script src="public/js/messagerie.js"></script>
