@@ -35,6 +35,27 @@ function ajouterTicket(){
         throw new Exception('Ajout impossible.');
     }
 
+    if (
+        isset($_FILES['pieceJointe']) &&
+        $_FILES['pieceJointe']['error'] !== UPLOAD_ERR_NO_FILE
+    ) {
+        try {
+            $fichier = ModeleFicher::enregistrerFichier($_FILES['pieceJointe']);
+            $succes = ModeleFicher::ajouterPieceJointe(
+                $fichier,
+                (int) $ticketAjouter,
+                $idUtilisateur,
+                null
+            );
+
+            if (!$succes) {
+                throw new Exception("Impossible d'enregistrer la pièce jointe.");
+            }
+        } catch (Exception $e) {
+            $_SESSION['erreur'] = $e->getMessage();
+        }
+    }
+
     header('Location: index.php?action=afficherPageMesTickets');
     exit;
 
@@ -84,13 +105,14 @@ function afficherPageDetailTicket() {
 
    $messages = ModeleEvenement::obtenirEvenementsUtilisateur($idTicket, $idUtilisateur)->fetchAll();
 
-// Récupérer les pièces jointes de chaque message
-foreach ($messages as $i => $message) {
+    // Récupérer les pièces jointes de chaque message
+    foreach ($messages as $i => $message) {
     $messages[$i]['piecesJointes'] =
         ModeleFicher::obtenirPiecesJointes((int) $message['id_event']);
 }
+    $piecesJointesTicket = ModeleFicher::obtenirPiecesJointesTicket($idTicket);
 
-require 'vue/detailTicket.php';
+    require 'vue/detailTicket.php';
 }
 
 
@@ -188,6 +210,8 @@ foreach ($evenements as $evenement) {
 
     //id du dernier evenement
     $dernierId = $evenements ? (int) end($evenements)['id_event'] : 0;
+
+    $piecesJointesTicket = ModeleFicher::obtenirPiecesJointesTicket($idTicket);
     require 'vue/detailTicketTechnicien.php';
 }
 

@@ -39,8 +39,22 @@ ob_start();
         </div>
 
         <p class="text-secondary"><?php echo nl2br(htmlspecialchars($ticket['description'])) ?></p>
-
-        <div class="row g-3">
+            <?php if (!empty($piecesJointesTicket)): ?>
+            <div class="mb-3">
+                <strong class="small d-block mb-1">Pièces jointes</strong>
+                <?php foreach ($piecesJointesTicket as $fichier): ?>
+                    <div class="small mb-1">
+                        <i class="bi bi-paperclip me-1"></i>
+                        <?php echo htmlspecialchars($fichier['file_name']) ?>
+                        <a href="index.php?action=telechargerPieceJointe&id=<?php echo (int) $fichier['id_attachment'] ?>"
+                           class="text-decoration-none ms-2">
+                            Télécharger
+                        </a>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+            <div class="row g-3">
             <div class="col-6 col-md-3">
                 <small class="text-secondary d-block">Référence</small>
                 <strong>#TK-<?php echo (int) $ticket['id_ticket'] ?></strong>

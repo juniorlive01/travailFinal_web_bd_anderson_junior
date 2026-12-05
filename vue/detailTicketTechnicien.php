@@ -164,7 +164,7 @@ ob_start();
                                 <?php echo $s ?>
                             </option>
                         <?php endforeach; ?>
-                        
+
                     </select>
 
                     <button type="submit" class="btn btn-primary w-100">
@@ -201,6 +201,19 @@ ob_start();
                     <span>Date de création</span>
                     <strong><?php echo date('d/m/Y H:i', strtotime($ticket['creation_date'])) ?></strong>
                 </div>
+                <?php if (!empty($piecesJointesTicket)): ?>
+                    <h6 class="fw-bold mb-3 mt-4">Pièces jointes</h6>
+                    <?php foreach ($piecesJointesTicket as $fichier): ?>
+                        <div class="small mb-2">
+                            <i class="bi bi-paperclip me-1"></i>
+                            <?php echo htmlspecialchars($fichier['file_name']) ?>
+                            <a href="index.php?action=telechargerPieceJointe&id=<?php echo (int) $fichier['id_attachment'] ?>"
+                               class="text-decoration-none ms-2">
+                                Télécharger
+                            </a>
+                        </div>
+                    <?php endforeach; ?>
+                <?php endif; ?>
             </div>
         </div>
     </div>

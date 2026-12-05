@@ -1,4 +1,3 @@
-
 <?php
 
 require_once 'bd.php';
@@ -76,7 +75,7 @@ MariaDB [ticket_manager]> */
         array $fichier,
         int $idTicket,
         int $idUtilisateur,
-        int $idEvenement
+        ?int $idEvenement
     ): bool {
         $connexion = BD::ObtenirConnexion();
 
@@ -98,7 +97,13 @@ MariaDB [ticket_manager]> */
         $req->bindValue(':nom', $fichier['nom']);
         $req->bindValue(':taille', $fichier['taille'], PDO::PARAM_INT);
         $req->bindValue(':chemin', $fichier['chemin']);
-        $req->bindValue(':idEvenement', $idEvenement, PDO::PARAM_INT);
+
+        if ($idEvenement === null) {
+            $req->bindValue(':idEvenement', null, PDO::PARAM_NULL);
+        } else {
+            $req->bindValue(':idEvenement', $idEvenement, PDO::PARAM_INT);
+        }
+
         $req->bindValue(':idTicket', $idTicket, PDO::PARAM_INT);
         $req->bindValue(':idUtilisateur', $idUtilisateur, PDO::PARAM_INT);
         $req->bindValue(':mime', $fichier['mime']);
@@ -148,5 +153,21 @@ MariaDB [ticket_manager]> */
         $req->execute();
 
         return $req->fetch(PDO::FETCH_ASSOC);
+    }
+
+     public static function obtenirPiecesJointesTicket(int $idTicket)
+    {
+        $connexion = BD::ObtenirConnexion();
+
+        $req = $connexion->prepare(
+            "SELECT id_attachment, file_name, size_bytes, file_path
+            FROM attachment
+            WHERE id_ticket = :idTicket AND id_event IS NULL"
+        );
+
+        $req->bindParam(':idTicket', $idTicket, PDO::PARAM_INT);
+        $req->execute();
+
+        return $req->fetchAll(PDO::FETCH_ASSOC);
     }
 }

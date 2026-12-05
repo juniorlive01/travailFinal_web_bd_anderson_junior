@@ -88,6 +88,9 @@ try{
         case 'ajouterNouveauTicket':
             ajouterTicket();
             break;
+        case 'telechargerPieceJointe':
+            telechargerPieceJointe();
+            break;
 
         default:
             throw new Exception('404 : Action non supportée');
