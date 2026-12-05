@@ -35,6 +35,8 @@ function ajouterTicket(){
         throw new Exception('Ajout impossible.');
     }
 
+    // Si un fichier a été joint au ticket, on l'enregistre sur le serveur,
+    // puis on le lie au ticket dans la table attachment (sans événement : id_event = null).
     if (
         isset($_FILES['pieceJointe']) &&
         $_FILES['pieceJointe']['error'] !== UPLOAD_ERR_NO_FILE
@@ -96,12 +98,12 @@ function afficherPageDetailTicket() {
 
     $ticket = ModeleTicket::obtenirTicketUtilisateur($idTicket, $idUtilisateur)->fetch();
 
-    if ($ticket === false) {
-        http_response_code(404);
-        $msgErreur = 'Ticket introuvable.';
-        require 'vue/erreur.php';
-        exit;
-    }
+            if ($ticket === false) {
+                http_response_code(404);
+                $msgErreur = 'Ticket introuvable.';
+                require 'vue/erreur.php';
+                exit;
+            }
 
    $messages = ModeleEvenement::obtenirEvenementsUtilisateur($idTicket, $idUtilisateur)->fetchAll();
 

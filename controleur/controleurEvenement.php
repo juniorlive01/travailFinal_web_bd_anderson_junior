@@ -62,7 +62,6 @@ function envoyerEvenement() {
             isset($_FILES['pieceJointe']) &&
             $_FILES['pieceJointe']['error'] !== UPLOAD_ERR_NO_FILE
         ) {
-
             // Enregistrer physiquement le fichier
             $fichier = ModeleFicher::enregistrerFichier(
                 $_FILES['pieceJointe']
@@ -82,9 +81,7 @@ function envoyerEvenement() {
         }
 
     } catch (Exception $e) {
-
         $_SESSION['erreur'] = $e->getMessage();
-
     }
 
     // Rediriger vers le bon espace
@@ -96,41 +93,6 @@ function envoyerEvenement() {
 
     exit;
 }
-    // exigerConnexion();
-
-    // $estTechnicien = ($_SESSION['utilisateur']['role'] === 'Technicien');
-
-    // if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    //     if ($estTechnicien) {
-    //         header('Location: index.php?action=afficherPageTousLesTickets');
-    //     } else {
-    //         header('Location: index.php?action=afficherPageMesTickets');
-    //     }
-    //     exit;
-    // }
-
-    // $idTicket = (int) ($_GET['id_ticket'] ?? 0);
-    // $estPrive = $estTechnicien && ($_GET['prive'] ?? '0') === '1';
-
-    // if ($estPrive) {
-    //     $message = trim($_POST['notePrivee'] ?? '');
-    // } else {
-    //     $message = trim($_POST['reponse'] ?? '');
-    // }
-
-    // $message = mb_substr($message, 0, 2000);
-
-    // $idUtilisateur = $_SESSION['utilisateur']['idUtilisateur'];
-
-    // ModeleEvenement::ajouterEvenement($idTicket, $idUtilisateur, $message, $estPrive);
-
-    // if ($estTechnicien) {
-    //     header('Location: index.php?action=afficherPageDetailTicketTechnicien&id=' . $idTicket);
-    // } else {
-    //     header('Location: index.php?action=afficherPageDetailTicket&id=' . $idTicket);
-    // }
-    // exit;
-
 
 function Evenemnet(){
 
